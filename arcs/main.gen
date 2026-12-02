@@ -1,0 +1,49 @@
+# Eclipse Phase 2e Firewall story arc planner (A6)
+# Loads ops and gives each op kind an arc of four sessions. Order comes from
+# the part names (first..fourth session) because Imaginarium has no time.
+#
+# HOW TO USE: imagine an op kind as usual; it now comes with its arc.
+#   imagine a sweep / an investigation / a containment / a last stand
+# Or imagine an arc on its own: imagine a slow burn
+# Limit: every arc has exactly four sessions (parts are fixed in advance).
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/ops
+
+A session is a kind of thing.
+A session is calm, rising, or intense.
+
+# Whether the players learn what the threat really is this session.
+A session is revealing or concealing.
+
+# What the antagonist is doing off-camera this session, so their plan keeps
+# moving even when the players are elsewhere.
+A session is plotting, preparing, acting, or escalating.
+
+# 2-4 encounters per four-hour session (Scenarios & Campaigns chapter).
+A session has an encounter count between 2 and 4.
+
+# Arc shapes from the Scenarios & Campaigns chapter.
+An arc is a kind of thing.
+basic arc, hot opening, and slow burn are kinds of arc.
+A basic arc has a calm plotting session called its first session.
+A basic arc has a rising preparing session called its second session.
+A basic arc has a rising acting session called its third session.
+A basic arc has an intense revealing escalating session called its fourth session.
+A hot opening has an intense acting session called its first session.
+A hot opening has an intense acting session called its second session.
+A hot opening has an intense escalating session called its third session.
+A hot opening has a rising revealing escalating session called its fourth session.
+A slow burn has a calm concealing plotting session called its first session.
+A slow burn has a calm concealing preparing session called its second session.
+A slow burn has a rising acting session called its third session.
+A slow burn has an intense revealing escalating session called its fourth session.
+
+# Each op kind gets the arc that fits how urgent it is.
+A sweep has a basic arc called its arc.
+An investigation has a slow burn called its arc.
+A containment has a basic arc called its arc.
+A last stand has a hot opening called its arc.
+
+# Tests (run with the command: test)
+Every kind of arc should exist.
+Calm intense sessions should not exist.
+Revealing concealing sessions should not exist.

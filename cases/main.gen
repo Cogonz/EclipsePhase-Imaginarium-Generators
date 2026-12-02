@@ -1,0 +1,57 @@
+# Eclipse Phase 2e Firewall investigation generator (A5)
+# Every case has three leads and every lead has three clues (the "three clue
+# rule"), so no route to the answer can dead-end. Solvability is built into
+# the structure instead of checked by the solver, which can't test reachability.
+#
+# HOW TO USE: pick the case kind that matches the op's target, then imagine it.
+#   target is an AI, or a digital tech or TITAN  -> imagine a mesh haunting
+#   target is an exsurgent                       -> imagine a psi contagion
+#   target is an exhuman, transhuman, or a
+#     physical tech or TITAN                     -> imagine a body count
+#   target is an alien, xenofauna or neogenetic  -> imagine a xeno incursion
+# Imagine the specific kind: parts only attach to the kind that declares them.
+
+A clue is a kind of thing.
+A clue is electronic, material, psychic, or testimonial.
+A clue is obvious, subtle, or hidden.
+
+# Leads. Every lead's first clue is obvious, so players always have a way in.
+# Names avoid starting with existing words ("physical trail" would collide with
+# the adjective physical).
+A lead is a kind of thing.
+mesh trail, forensic trail, psi trail, and witness trail are kinds of lead.
+A mesh trail has an obvious electronic clue called its first clue.
+A mesh trail has an electronic clue called its second clue.
+A mesh trail has a testimonial clue called its third clue.
+A forensic trail has an obvious material clue called its first clue.
+A forensic trail has a material clue called its second clue.
+A forensic trail has a testimonial clue called its third clue.
+A psi trail has an obvious testimonial clue called its first clue.
+A psi trail has a psychic clue called its second clue.
+A psi trail has a psychic clue called its third clue.
+A witness trail has an obvious testimonial clue called its first clue.
+A witness trail has a testimonial clue called its second clue.
+A witness trail has a material clue called its third clue.
+
+# Cases. Each must name specific lead kinds: a part declared as plain "lead"
+# picks a trail but gets no clues.
+A case is a kind of thing.
+mesh haunting, psi contagion, body count, and xeno incursion are kinds of case.
+A mesh haunting has a mesh trail called its first lead.
+A mesh haunting has a mesh trail called its second lead.
+A mesh haunting has a witness trail called its third lead.
+A psi contagion has a psi trail called its first lead.
+A psi contagion has a forensic trail called its second lead.
+A psi contagion has a witness trail called its third lead.
+A body count has a forensic trail called its first lead.
+A body count has a witness trail called its second lead.
+A body count has a mesh trail called its third lead.
+A xeno incursion has a forensic trail called its first lead.
+A xeno incursion has a witness trail called its second lead.
+A xeno incursion has a forensic trail called its third lead.
+
+# Tests (run with the command: test)
+Every kind of case should exist.
+Every kind of lead should exist.
+Electronic material clues should not exist.
+Obvious hidden clues should not exist.

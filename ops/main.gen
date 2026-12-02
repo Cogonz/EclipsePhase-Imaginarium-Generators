@@ -11,7 +11,7 @@
 #   imagine a last stand      extinction-level, ultraviolet threat
 # Imagine at most 2 at a time; bigger batches can fail with
 # "maybe there's a contradiction?" because of the threat's number ranges.
-using github/Cogonz/EclipsePhase-Imaginarium-Generators/threats
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/x-threat
 
 An op is a kind of thing.
 
