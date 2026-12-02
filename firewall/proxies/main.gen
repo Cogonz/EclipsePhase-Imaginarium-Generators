@@ -3,7 +3,7 @@
 # register and one specialist (scanner, crow, filter or eraser).
 # Tested in the Imaginarium sandbox, 2026-12-02: imagine 5 servers works,
 # all 35 tests pass (17 from servers + 18 here).
-using github/Cogonz/EclipsePhase-Imaginarium-Generators/servers
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/servers
 
 A proxy is a kind of thing.
 router, vector, register, and specialist are kinds of proxy.

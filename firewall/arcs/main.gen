@@ -6,7 +6,7 @@
 #   imagine a sweep / an investigation / a containment / a last stand
 # Or imagine an arc on its own: imagine a slow burn
 # Limit: every arc has exactly four sessions (parts are fixed in advance).
-using github/Cogonz/EclipsePhase-Imaginarium-Generators/ops
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/ops
 
 A session is a kind of thing.
 A session is calm, rising, or intense.

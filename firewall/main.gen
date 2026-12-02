@@ -1,0 +1,37 @@
+# =============================================================================
+# Eclipse Phase 2e - FIREWALL CAMPAIGN
+# Loads every Firewall generator exactly once. Put this one line in the
+# sandbox's Program box:
+#   using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
+#
+# WHAT TO TYPE
+#   imagine a sweep            routine op, yellow threat
+#   imagine an investigation   urgent op, orange threat
+#   imagine a containment      critical op, red threat
+#   imagine a last stand       extinction-level op, ultraviolet threat
+#     -> each op comes with its target, briefing, story arc, Eye feed and
+#        complications. Imagine at most 2 ops at a time.
+#   imagine 3 servers          Firewall servers with their proxy rosters
+#   imagine 3 threats          threats on their own
+#   imagine a psi contagion    an investigation; pick the case that matches the
+#                              op's target (table in firewall/cases)
+#   test                       runs every generator's tests
+#
+# Load order matters: eye and complications add to ops, so they come after
+# arcs (which loads ops). Never load a file twice; it crashes Imaginarium.
+# =============================================================================
+
+# --- The organization (A1, A2) ----------------------------------------------
+# proxies loads servers.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/proxies
+
+# --- The op (A3, A4, A6) ----------------------------------------------------
+# arcs loads ops, which loads x-threat.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/arcs
+
+# --- During the op (A7, A8) -------------------------------------------------
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/eye
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/complications
+
+# --- The investigation (A5) -------------------------------------------------
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/cases
