@@ -1,0 +1,58 @@
+# Eclipse Phase 2e Firewall complication and loyalty-test generator (A8)
+# Gives every op mid-op problems, scaled to how critical the op is.
+#
+# This file adds to ops but does NOT load it: loading the same file twice
+# crashes Imaginarium. Load it through firewall/main.gen, or after ops.
+#
+# Names avoid starting with existing words: "rival server" is already an
+# adversary in servers (so it's a "turf dispute"), and "proxy" is a noun in
+# proxies (so the proxy-silence problem is a "comms blackout").
+
+A complication is a kind of thing.
+morph shortage, credit shortfall, intel leak, turf dispute, Ozma mole, local crackdown, blown cover, comms blackout, and unexpected player are kinds of complication.
+
+A complication is minor or major.
+# Timing. The explicit "not" rules are needed: without them a part declared
+# "late-stage" came out mid-stage or early in 5 of 6 tries (Imaginarium doesn't
+# always enforce "only one" for options set in a part's declaration).
+A complication is early-stage, mid-stage, or late-stage.
+Late-stage complications are not mid-stage.
+Late-stage complications are not early-stage.
+Mid-stage complications are not early-stage.
+
+# Support must not become a deus ex machina: these cut the cell off from help.
+A complication can be support-cutting.
+Morph shortages are support-cutting.
+Credit shortfalls are support-cutting.
+Comms blackouts are support-cutting.
+Intel leaks are not support-cutting.
+Turf disputes are not support-cutting.
+Ozma moles are not support-cutting.
+Local crackdowns are not support-cutting.
+Blown covers are not support-cutting.
+Unexpected players are not support-cutting.
+
+# Loyalty tests: Firewall sometimes stages a problem to test new recruits.
+# Staged complications are minor and never involve real outsiders.
+A complication can be staged (0.15).
+Staged complications are minor.
+Ozma moles are not staged.
+Unexpected players are not staged.
+
+# Complications scale with criticality.
+A sweep has a minor complication called its complication.
+An investigation has a complication called its first complication.
+An investigation has a late-stage complication called its second complication.
+A containment has a complication called its first complication.
+A containment has a major complication called its second complication.
+A last stand has a major complication called its first complication.
+A last stand has a major late-stage complication called its second complication.
+
+# Tests (run with the command: test)
+Every kind of complication should exist.
+Major staged complications should not exist.
+Staged Ozma moles should not exist.
+Staged unexpected players should not exist.
+Minor staged blown covers should exist.
+Support-cutting Ozma moles should not exist.
+Late-stage mid-stage complications should not exist.

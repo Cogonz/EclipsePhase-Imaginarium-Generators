@@ -1,0 +1,50 @@
+# Eclipse Phase 2e Firewall "Eye" feed generator (A7)
+# Gives every op a feed of posts from the Eye, Firewall's internal network.
+# The GM uses posts for hooks and red herrings (Firewall GM chapter).
+#
+# This file adds to ops but does NOT load it: loading the same file twice
+# crashes Imaginarium. Load it through firewall/main.gen, or after ops.
+#
+# The op's target is the truth. A post says how its content relates to it:
+#   accurate = true and useful; half-true = right idea, wrong detail;
+#   misleading = points the wrong way (a red herring).
+
+A post is a kind of thing.
+tip, rumor, warning, rant, and request are kinds of post.
+
+# What the post is about. The GM fills in the specifics from the op.
+# ("alias" because "cover-focused" would collide with the noun cover.)
+A post is culprit-focused, location-focused, alias-focused, or faction-focused.
+
+A post is accurate, half-true, or misleading.
+# Guard against the part-option bug found in A8 (see complications).
+Accurate posts are not half-true.
+Accurate posts are not misleading.
+Half-true posts are not misleading.
+
+# Who posted it ("handler" because "proxy-posted" would collide with the noun
+# proxy), and their i-rep (Firewall's reputation network).
+A post is veteran-posted, recruit-posted, handler-posted, or anonymous.
+A post is high-rep, mid-rep, or low-rep.
+Anonymous posts are low-rep.
+Handler-posted posts are high-rep.
+Recruit-posted posts are not high-rep.
+
+# Trust: well-known sentinels don't post red herrings; rants are never accurate.
+High-rep posts are not misleading.
+Rants are not accurate.
+
+# Every op gets a feed of three posts. The first is always accurate, so the
+# feed always holds at least one real lead; the second is always a red herring.
+A feed is a kind of thing.
+A feed has an accurate post called its first post.
+A feed has a misleading post called its second post.
+A feed has a post called its third post.
+An op has a feed called its eye feed.
+
+# Tests (run with the command: test)
+Every kind of post should exist.
+Misleading high-rep posts should not exist.
+High-rep anonymous posts should not exist.
+Accurate rants should not exist.
+Misleading anonymous rumors should exist.
