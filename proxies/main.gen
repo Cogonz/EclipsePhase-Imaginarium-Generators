@@ -1,0 +1,57 @@
+# Eclipse Phase 2e Firewall proxy roster generator (A2)
+# Builds on the server generator: every server gets a router, a vector, a
+# register and one specialist (scanner, crow, filter or eraser).
+# Tested in the Imaginarium sandbox, 2026-12-02: imagine 5 servers works,
+# all 35 tests pass (17 from servers + 18 here).
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/servers
+
+A proxy is a kind of thing.
+router, vector, register, and specialist are kinds of proxy.
+
+# Erasers are a last resort in the book, so they're weighted rarest.
+# Weights on kinds parse, but 20 samples (7/3/7/3) were too few to confirm
+# they take effect.
+scanner (0.4), crow (0.3), filter (0.2), and eraser (0.1) are kinds of specialist.
+
+# Parts must be fixed in advance, so every server gets all four.
+A server has a router.
+A server has a vector.
+A server has a register.
+A server has a specialist.
+
+# Priority. Only registers are budget-first, so every server has a built-in
+# clash between its router and its register ("modestly conflicting goals").
+A proxy is speed-first, secrecy-first, budget-first, or safety-first.
+Registers are budget-first.
+Routers are not budget-first.
+Vectors are not budget-first.
+Specialists are not budget-first.
+
+# Stance toward the PCs, and whether they hold back information.
+A proxy is protective, demanding, hands-off, or manipulative.
+A proxy can be withholding (0.3).
+Manipulative proxies are withholding.
+
+# Background. "a Fall veteran" won't parse in a list (the article breaks it),
+# so it's the adjective Fall-veteran.
+A proxy is Fall-veteran (0.25), ex-hypercorp (0.2), ex-military (0.2), ex-academic (0.2), or ex-criminal (0.15).
+Crows are ex-academic.
+Erasers are ex-military or Fall-veteran.
+
+# Psi lives on the server, not the proxy. Imaginarium can't condition a
+# part on its parent ("a conservative server's vector is not ..." won't parse),
+# so the server says it has an async on staff and the GM picks which proxy.
+# The word "async" itself can't be used: async-friendly already exists.
+A server can be psi-staffed (0.3).
+Psi-staffed servers are async-friendly.
+
+# Tests (run with the command: test)
+Every kind of proxy should exist.
+Every kind of specialist should exist.
+Budget-first routers should not exist.
+Budget-first vectors should not exist.
+Budget-first specialists should not exist.
+Psi-staffed conservative servers should not exist.
+Ex-hypercorp crows should not exist.
+Ex-academic erasers should not exist.
+Manipulative withholding routers should exist.
