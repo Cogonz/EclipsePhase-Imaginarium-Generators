@@ -1,0 +1,79 @@
+# Eclipse Phase 2e Firewall op briefing generator (A3)
+# Tested in the Imaginarium sandbox, 2026-12-02: all 16 tests pass, and each op
+# kind gets a target of the right level. Needs the threats fix (red durability
+# 51-100) or investigations can come out with a "red" target.
+#
+# HOW TO USE: imagine a specific kind, not "ops". Parts only attach when you
+# imagine the kind that declares them, so "imagine 2 ops" gives no targets.
+#   imagine 2 sweeps          routine, yellow threat
+#   imagine 2 investigations  urgent, orange threat
+#   imagine 2 containments    critical, red threat
+#   imagine a last stand      extinction-level, ultraviolet threat
+# Imagine at most 2 at a time; bigger batches can fail with
+# "maybe there's a contradiction?" because of the threat's number ranges.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/threats
+
+An op is a kind of thing.
+
+# Criticality is a KIND of op, not an adjective, because a part can only take
+# a level when the owner is a plain kind ("A routine op has a yellow threat"
+# fails: the owner can't carry an adjective).
+sweep (0.4), investigation (0.35), containment (0.2), and last stand (0.05) are kinds of op.
+A sweep has a yellow threat called its target.
+An investigation has an orange threat called its target.
+A containment has a red threat called its target.
+A last stand has an ultraviolet threat called its target.
+
+# Region and who controls the area (Core Campaigns: inner system vs outer system).
+An op is sunward or rimward.
+An op is Consortium-controlled, Morningstar-controlled, hypercorp-controlled, Jovian-controlled, Titanian-controlled, anarchist-controlled, or brinker-controlled.
+Consortium-controlled ops are sunward.
+Morningstar-controlled ops are sunward.
+Hypercorp-controlled ops are sunward.
+Jovian-controlled ops are rimward.
+Titanian-controlled ops are rimward.
+Anarchist-controlled ops are rimward.
+Brinker-controlled ops are rimward.
+
+# Where it happens. Morningstar = Venus aerostats, Titanians = Titan,
+# Jovians = Jupiter's moons and stations, brinkers = asteroids and stations.
+An op is station-based, cylinder-based, asteroid-based, moon-based, surface-based, or aerostat-based.
+Morningstar-controlled ops are aerostat-based.
+Aerostat-based ops are Morningstar-controlled.
+Titanian-controlled ops are moon-based.
+Jovian-controlled ops are moon-based or station-based.
+Brinker-controlled ops are asteroid-based or station-based.
+
+# Support follows criticality: a big gear cache means a hard op.
+An op is lightly-supported, normally-supported, or heavily-supported.
+Sweeps are lightly-supported or normally-supported.
+Last stands are heavily-supported.
+An op can be resleeve-required (0.5).
+
+# Local authorities' stance.
+An op is locally-welcomed, locally-ignored, locally-opposed, or locally-compromised.
+
+# What's wrong with the briefing (truth vs. briefed). The target is the truth;
+# this says how the briefing differs. misidentified = briefed as another threat
+# type; level-underestimated = briefed one level lower; outdated = the threat
+# has moved or changed; missing-a-player = a third party isn't mentioned.
+# ("threat-misidentified" would collide with the noun "threat".)
+An op is accurately-briefed (0.15), misidentified (0.25), level-underestimated (0.25), outdated (0.2), or missing-a-player (0.15).
+Locally-compromised ops are not accurately-briefed.
+Last stands are not accurately-briefed.
+
+# Cover identities.
+A cover is a kind of thing.
+research team, contract crew, tourist group, security detail, and transport crew are kinds of cover.
+An op has a cover called its cover story.
+
+# Tests (run with the command: test)
+Every kind of op should exist.
+Every kind of cover should exist.
+Heavily-supported sweeps should not exist.
+Accurately-briefed last stands should not exist.
+Accurately-briefed locally-compromised ops should not exist.
+Rimward Consortium-controlled ops should not exist.
+Sunward Titanian-controlled ops should not exist.
+Aerostat-based Jovian-controlled ops should not exist.
+Locally-opposed misidentified containments should exist.
