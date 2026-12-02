@@ -1,0 +1,131 @@
+# Eclipse Phase 2e x-threat generator (A4 / S1)
+# Tested in the Imaginarium sandbox, 2026-12-02: all 36 tests pass; imagine 3
+# threats works; ops, and servers loaded alongside, still work on top of it.
+# Imagine at most 3 threats at a time: bigger batches can fail with
+# "Can't think of any - maybe there's a contradiction?" even though the rules
+# are consistent (Imaginarium gives up when many number ranges must hold).
+
+A threat is a kind of thing.
+AI, alien, exhuman, exsurgent, neogenetic, tech, TITAN, transhuman, and xenofauna are kinds of threat.
+
+# Imaginarium guesses some plurals wrong (e.g. "exhumen"), which silently
+# creates a second noun. Declare them explicitly.
+The plural of tech is techs.
+The plural of xenofauna is xenofauna.
+The plural of TITAN is TITANs.
+The plural of exhuman is exhumans.
+The plural of transhuman is transhumans.
+
+# Threat level, weighted so mooks are common and bosses rare.
+A threat is yellow (0.4), orange (0.3), red (0.2), or ultraviolet (0.1).
+
+# Digital or physical
+A threat is digital or physical.
+AIs are digital.
+Aliens are physical.
+exhumans are physical.
+exsurgents are physical.
+neogenetics are physical.
+transhumans are physical.
+Xenofauna are physical.
+
+# Niche
+A threat is habitat-based, space-based, planetside, or mesh-based.
+Digital threats are mesh-based.
+Mesh-based threats are digital.
+Xenofauna are planetside.
+
+# Numbers. Yellow threats are "mooks and minions, usually only a threat in
+# large numbers"; ultraviolet threats are bosses. A group shares one Threat pool.
+A threat is solitary, paired, pack-sized, or swarming.
+Yellow threats are not solitary.
+Ultraviolet threats are solitary.
+AIs are not pack-sized.
+AIs are not swarming.
+
+# "A or B" rules are written as negatives ("not solitary") on purpose: an
+# "or" rule whose subject has an adjective ("Yellow threats are unarmored or
+# lightly-armored") made every solitary threat impossible in testing.
+
+# Armor. The book gives none for yellow/orange, "decent armor" for red and
+# "good armor (10+)" for ultraviolet. Armor only applies to physical threats.
+A threat is unarmored, lightly-armored, armored, or heavily-armored.
+Digital threats are unarmored.
+Yellow threats are not armored.
+Yellow threats are not heavily-armored.
+Physical red threats are not unarmored.
+Physical red threats are not lightly-armored.
+Physical ultraviolet threats are heavily-armored.
+
+# Stress Value for meeting the threat, from the Stressful Situations SV table:
+#   mundane   = no SV just for meeting it
+#   unnerving = 1d6 - 2 (unusual non-sapient alien life)
+#   disturbing = 1d6 - 1 (highly advanced technology)
+#   harrowing = 1d10/1 (sapient aliens, full exsurgents)
+# The table has no entry for neogenetics, exhumans or TITANs; their ratings
+# here are our choice based on the closest entries.
+A threat is mundane, unnerving, disturbing, or harrowing.
+AIs are mundane.
+transhumans are mundane.
+Xenofauna are unnerving.
+neogenetics are unnerving.
+Techs are disturbing.
+exhumans are disturbing.
+Aliens are harrowing.
+exsurgents are harrowing.
+TITANs are harrowing.
+
+# What Firewall already knows about it.
+A threat is unknown (0.2), rumored (0.3), documented (0.3), or catalogued (0.2).
+Aliens are not documented.
+Aliens are not catalogued.
+TITANs are not unknown.
+
+# Stats: a base range must come first, then the per-level bands from the
+# NPC & Threat Rules. Notes:
+# - The Threat pool is called "reserve": "threat pool" won't parse (it starts
+#   with "threat") and any property named "pool" makes imagine fail.
+# - Bands must not overlap. Where orange and red overlapped (durability 50,
+#   pool 3), a part declared "orange threat" could secretly be orange AND red.
+#   Red durability therefore starts at 51.
+# - A zero-width range like "between 40 and 40" makes the generator
+#   unsolvable, so yellow skill uses 40-45.
+# - Ultraviolet upper bounds (99 skill, 150 durability, 7-10 reserve) are our
+#   choice; the book only says 80+, 80+, and full pools.
+A threat has a skill between 40 and 99.
+A threat has a durability between 10 and 150.
+A threat has a reserve between 0 and 10.
+Yellow threats have a skill between 40 and 45.
+Yellow threats have a durability between 10 and 25.
+Yellow threats have a reserve between 0 and 1.
+Orange threats have a skill between 40 and 60.
+Orange threats have a durability between 30 and 50.
+Orange threats have a reserve between 1 and 3.
+Red threats have a skill between 40 and 80.
+Red threats have a durability between 51 and 100.
+Red threats have a reserve between 3 and 6.
+Ultraviolet threats have a skill between 80 and 99.
+Ultraviolet threats have a durability between 81 and 150.
+Ultraviolet threats have a reserve between 7 and 10.
+
+# Tests (run with the command: test)
+Every kind of threat should exist.
+Every kind of ultraviolet threat should exist.
+Digital xenofauna should not exist.
+Mesh-based aliens should not exist.
+Digital exhumans should not exist.
+Digital transhumans should not exist.
+Digital exsurgents should not exist.
+Physical AIs should not exist.
+Swarming ultraviolet threats should not exist.
+Solitary yellow threats should not exist.
+Swarming AIs should not exist.
+Armored digital threats should not exist.
+Unarmored physical ultraviolet threats should not exist.
+Lightly-armored physical red threats should not exist.
+Catalogued aliens should not exist.
+Unknown TITANs should not exist.
+Harrowing transhumans should not exist.
+Mundane exsurgents should not exist.
+Digital ultraviolet threats should exist.
+Yellow AIs should exist.
