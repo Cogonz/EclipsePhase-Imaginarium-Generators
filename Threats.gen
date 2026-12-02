@@ -1,0 +1,35 @@
+A threat is a kind of thing.
+AI, alien, exhuman, exsurgent, neogenetic, tech, TITAN, transhuman, and xenofauna are kinds of threat.
+The plural of tech is techs.
+The plural of xenofauna is xenofauna.
+The plural of TITAN is TITANs.
+The plural of exhuman is exhumans.
+The plural of transhuman is transhumans.
+A threat is yellow (0.4), orange (0.3), red (0.2), or ultraviolet (0.1).
+A threat is digital or physical.
+AIs are digital.
+Aliens are physical.
+exhumans are physical.
+exsurgents are physical.
+neogenetics are physical.
+transhumans are physical.
+Xenofauna are physical.
+A threat is habitat-based, space-based, planetside, or mesh-based.
+Digital threats are mesh-based.
+Mesh-based threats are digital.
+Xenofauna are planetside.
+A threat has a skill between 40 and 99.
+A threat has a durability between 10 and 150.
+A threat has a reserve between 0 and 10.
+Yellow threats have a skill between 40 and 45.
+Yellow threats have a durability between 10 and 25.
+Yellow threats have a reserve between 0 and 1.
+Orange threats have a skill between 40 and 60.
+Orange threats have a durability between 30 and 50.
+Orange threats have a reserve between 1 and 3.
+Red threats have a skill between 40 and 80.
+Red threats have a durability between 50 and 100.
+Red threats have a reserve between 3 and 6.
+Ultraviolet threats have a skill between 80 and 99.
+Ultraviolet threats have a durability between 81 and 150.
+Ultraviolet threats have a reserve between 7 and 10.
