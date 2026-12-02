@@ -2,21 +2,21 @@ A server is a kind of thing.
 A server is sunward or rimward.
 A server is pragmatist (0.5), conservative (0.2), backup-minded (0.15), maverick (0.1), or structuralist (0.05).
 A server can be divided (0.3).
-A server is hypercorp-watching, TITAN-hunting, gate-focused, exhuman-hunting, or Earth-watching.
+A server is hypercorp-watching, anti-TITAN, gate-focused, anti-exhuman, or Earth-watching.
 A server is running Solar Storm, running Yellow King, running Gehenna Forty, running Negative Geometry, running Glass Lich, running Fumigant, running Cenotaph, or running Vinegar.
-Running Solar Storm servers are TITAN-hunting.
-Running Yellow King servers are TITAN-hunting.
+Running Solar Storm servers are anti-TITAN.
+Running Yellow King servers are anti-TITAN.
 Running Gehenna Forty servers are gate-focused.
 Running Negative Geometry servers are gate-focused.
 Running Glass Lich servers are hypercorp-watching.
-Running Fumigant servers are exhuman-hunting.
+Running Fumigant servers are anti-exhuman.
 Running Cenotaph servers are Earth-watching.
 Running Vinegar servers are hypercorp-watching.
 A patron is a kind of thing.
 The plural of oligarch is oligarchs.
 an Argonaut contact, a friendly server, a Titanian research collective, an autonomist habitat council, a sympathetic hypercorp executive, and a gatecrasher crew are kinds of patron.
 An adversary is a kind of thing.
-a rival server, a Project Ozma cell, an exhuman pack, an oligarch, a Jovian intelligence unit, and a hypercorp security division are kinds of adversary.
+a rival server, a Project Ozma cell, a pack of exhumans, an oligarch, a Jovian intelligence unit, and a hypercorp security division are kinds of adversary.
 A server has a patron called its ally.
 A server has an adversary called its enemy.
 A server can be async-friendly (0.6).
@@ -27,5 +27,5 @@ Every kind of patron should exist.
 Every kind of adversary should exist.
 Async-friendly conservative servers should not exist.
 Gate-focused running Solar Storm servers should not exist.
-TITAN-hunting running Fumigant servers should not exist.
+Anti-TITAN running Fumigant servers should not exist.
 Divided maverick servers should exist.
