@@ -34,7 +34,7 @@ Each limitation was found by testing in the
 
 | # | Limitation | Our workaround |
 | --- | --- | --- |
-| 9 | **A new word can't start with an existing word** (`TITAN-hunting` fails once `TITAN` exists). Collisions hit: TITAN-hunting, physical trail, digital haunting, psychic contagion, threat-misidentified, proxy-posted, cover-focused, proxy blackout, rival server, morph shortage, ruin-bearing, unknown-built. | Rename (`anti-TITAN`, `forensic trail`, `mesh haunting`, `misidentified`, ...). |
+| 9 | **A new word can't start with an existing word** (`TITAN-hunting` fails once `TITAN` exists). Collisions hit or designed around: TITAN-hunting, physical trail, digital haunting, psychic contagion, threat-misidentified, proxy-posted, cover-focused, proxy blackout, rival server, morph shortage, ruin-bearing, unknown-built, artifact recovery, colony survey, site map, toxic bloom, gear failure, world hazard, event deck, colony town, hot (vs hot opening), standard (vs standard loadout). | Rename (`anti-TITAN`, `forensic trail`, `mesh haunting`, `misidentified`, ...). |
 | 10 | **Adjectives must come before the noun** in rules and tests. | Write `Running X servers are ...`. |
 | 11 | **"A or B" rules about an adjective-plus-noun** (`Yellow threats are pack-sized or swarming`) can wrongly rule out valid combinations. | Write them as negatives (`Yellow threats are not solitary`). |
 | 12 | **A part's option isn't always exclusive.** A part declared `late-stage` could also be `early-stage`, and an `orange threat` part could also be red where bands overlapped. | Explicit `X are not Y` rules between options, and number bands that don't overlap (red durability starts at 51). |

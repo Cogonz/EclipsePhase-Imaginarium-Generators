@@ -1,7 +1,7 @@
 # Shared generators (S1–S4)
 
-Generators that more than one campaign uses. Firewall uses them now, and
-Gatecrashing will too. Building them once keeps the two campaigns from ending
+Generators that more than one campaign uses: both Firewall and Gatecrashing
+use them. Building them once keeps the two campaigns from ending
 up with two different copies of the same rules.
 
 ## Loading
@@ -31,10 +31,10 @@ Load order matters: `encounters` uses threats, so it comes after `x-threat`.
 
 | Shared | Firewall | Gatecrashing (planned) |
 | --- | --- | --- |
-| S1 threats | A3 op targets, A4 | B3 food-web creatures, B7 hazards (planned) |
+| S1 threats | A3 op targets, A4 | B3 food-web creatures, B7 creature-attack events (pick a web) |
 | S2 sites | A3 op venue | (B8 colonies use the same faction words, but are their own noun) |
 | S3 loadouts | A3 issued gear | B5 issued gear per mission kind |
-| S4 encounters | any op encounter | B3 creatures, B7 (planned) |
+| S4 encounters | any op encounter | B3 creatures, B7 creature attacks |
 
 ## Design notes
 

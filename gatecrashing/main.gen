@@ -9,6 +9,9 @@
 #                              (a shared loadout) and a route map from the
 #                              gate to the objective. Also mapping run, relic
 #                              recovery, resource claim, habitability survey.
+#                              Each also gets a deck of timed trouble (B7).
+#   imagine a full deck        timed events: hazards, creatures, infection,
+#                              gear, team friction, and at least one gate event
 #   imagine a gate link        a gate connection and the world on the far side
 #   imagine 3 worlds           exoplanets on their own
 #   imagine a garden world     a rare Earth-like world (try any world kind or

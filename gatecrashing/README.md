@@ -5,7 +5,7 @@ are a gatecrashing team sent through the Pandora gates to explore unknown
 worlds. Teams are kitted out by a finance department, race a check-in
 deadline, and may not get home.
 
-**Status:** B1–B6 and B8 are done. B7 (hazards and gate events) is still to write.
+**Status:** all eight generators (B1–B8) are done.
 
 ## Loading
 
@@ -22,7 +22,8 @@ shared generators are only ever loaded once.
 
 | Command | What you get |
 | --- | --- |
-| `imagine a first-in mission` | A contract: sponsor, length, check-in schedule, issued loadout, and a route map of zones from the gate to the objective. Also `mapping run`, `relic recovery`, `resource claim`, `habitability survey`. |
+| `imagine a first-in mission` | A contract: sponsor, length, check-in schedule, issued loadout, a route map of zones from the gate to the objective, and a deck of timed trouble. Also `mapping run`, `relic recovery`, `resource claim`, `habitability survey`. |
+| `imagine a full deck` | A timed deck of trouble: hazards, creature attacks, infection, equipment failures, team friction, and at least one gate event. Also `brief deck`, `long deck`. |
 | `imagine a mid-range map` | A route map on its own (also `short-range`, `long-range`) |
 | `imagine a gate link` | A gate connection: where it's dialed from, opening size, quirks, stability, how far the library entry can be trusted, and the destination world |
 | `imagine 3 worlds` | Exoplanets with star, gravity, air, water, temperature, tidal lock, habitability and gate placement |
@@ -44,12 +45,7 @@ shared generators are only ever loaded once.
 | `colonies/` | B8 | **Colonies and outposts.** Gives each world a settlement level that fits its gate count and habitability: unsettled, or camp-, station-, town- or hub-settled. Hubs need a multi-gated world; hostile worlds get no towns; garden worlds are never left unsettled. Then **colonies** of each level (survey camp, field station, frontier town, nexus hub) with a population band, a controlling faction (Gatekeeper, Argonauts, Guild, hypercorp, Consortium, anarchist), a gate access policy (strict, permissive like the Guild at Portal, or contested), a quarantine setup, whether it monitors hypercorp staff, and its attitude to the team's sponsor. | adds to worlds; needs `gates` |
 | `maps/` | B6 | **Exploration site maps.** A chain of zones from the gate out: the gate clearing (the only known-safe zone), a near zone, a far zone on longer maps, and the objective zone. Each zone has a travel time from the previous one (minutes, hours or days out), a hazard (uncertain, hazardous, deadly), terrain, and possible points of interest (relics, resources, shelter). Short-, mid- and long-range maps differ in how far out the zones are. | — |
 | `missions/` | B5 | **First-in missions and contracts.** The objective is the mission kind: first-in mission, mapping run, relic recovery, resource claim, habitability survey. Each has a sponsor (hypercorp, Gatekeeper, Argonauts, Guild, crowdfunded), a length (an hour to open-ended), a check-in schedule that fits the length, a route map whose range fits the length, and a shared loadout (first-in teams get the least). First-in missions are always sol-safe: they carry nothing that could reveal where Sol is. | needs `maps`, shared loadouts |
-
-## Planned
-
-| ID | Generator | Uses |
-| --- | --- | --- |
-| B7 | Hazards and gate events | gates, shared threats and encounters |
+| `events/` | B7 | **Hazards and gate events.** Events are gate events (shutdown, address drift, transit severance, busy-line delay), environmental hazards (storm front, ground collapse, spore bloom, radiation spike), creature attacks, infection exposure, equipment failure and team friction. Each has a severity (minor, major, lethal), a timing on the mission clock (early-, mid-, late-stage), and whether it can follow the team back through the gate. It follows the book's gate rules: a transit severance is never minor (DV 6d10), and gas, beams and blasts can't cross. **Decks** (brief, full, long) order the events and guarantee at least one gate event and at most one lethal event. Each mission kind gets a deck that fits its length. | adds to missions |
 
 ## Design notes
 
@@ -86,6 +82,10 @@ shared generators are only ever loaded once.
   first-in mission's objective is minutes from the gate; a habitability
   survey's is days out), and the check-in schedule fits the length (an
   hour-long mission checks in hourly, a month-long one never does).
+- **Decks cap lethality and guarantee gate tension by structure.** Each deck
+  fixes its earlier events as minor or major and leaves only the last one
+  open, so at most one event per deck can be lethal, and every deck has a
+  gate event part. For a creature attack, pick a food web or matchup by hand.
 - **Layer order comes from the dig kind.** Imaginarium has no time or
   ordering, so each dig kind fixes the ages of its strata (a deep dig is
   always old over ancient over primordial), and the part names (top, middle,

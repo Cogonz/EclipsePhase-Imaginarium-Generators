@@ -25,5 +25,6 @@ using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/colonies
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/maps
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/missions
 
-# --- Still to write ---------------------------------------------------------
-# B7 hazards and gate events             (events)
+# --- Events (B7) -----------------------------------------------------------
+# events adds a deck to every mission, so it comes after missions.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/events

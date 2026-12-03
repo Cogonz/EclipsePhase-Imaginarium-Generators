@@ -1,0 +1,99 @@
+# Eclipse Phase 2e Gatecrashing hazard and gate-event generator (B7)
+# A timed deck of things that go wrong on a mission: the gate acting up, the
+# world, the local life, infection, gear and the team itself. The book lists
+# the ways gatecrashers die: infection, accidents, missing a tool, missing the
+# gate.
+# Try: imagine a full deck / imagine 3 events
+# Every mission (B5) also gets a deck that fits its length.
+#
+# Rules built in:
+# - Every deck has at least one gate event (the campaign's main tension).
+# - At most one event per deck can be lethal: the others are fixed as minor
+#   or major by the deck's structure.
+# - Order on the mission clock comes from the part names (first event ...)
+#   and the timing (early-, mid-, late-stage), as with Firewall arcs.
+# - Gate rules (Pandora Gates chapter): a wormhole may close on a superior
+#   failure; anything caught mid-transition is severed (REF Check or DV 6d10),
+#   so a transit severance is never minor; beams, gas and blasts don't cross a
+#   gate, so storms, spore blooms and radiation can't follow the team through.
+#
+# Adds to missions (B5) without loading them: load through gatecrashing/.
+
+An event is a kind of thing.
+gate event, environmental hazard, creature attack, infection exposure, equipment failure, and team friction are kinds of event.
+# Gate events. (address drift = the stored address stops working: "lost
+# addresses" in the book; busy-line delay = the gate's busy signal.)
+gate shutdown, address drift, transit severance, and busy-line delay are kinds of gate event.
+# Environmental hazards. ("spore bloom", not "toxic bloom": "toxic" is a world
+# adjective.)
+storm front, ground collapse, spore bloom, and radiation spike are kinds of environmental hazard.
+
+# Severity. At most one lethal event per deck (see the decks below).
+An event is minor, major, or lethal.
+Minor events are not major.
+Minor events are not lethal.
+Major events are not lethal.
+
+# When it hits on the mission clock.
+An event is early-stage, mid-stage, or late-stage.
+Early-stage events are not mid-stage.
+Early-stage events are not late-stage.
+Mid-stage events are not late-stage.
+
+# Gate rules.
+Transit severances are not minor.
+Gate shutdowns are not minor.
+Address drifts are not minor.
+Busy-line delays are minor.
+Team frictions are not lethal.
+
+# Whether it can follow the team back through the gate. Creatures and
+# infections can (that's what colony quarantine is for, B8); gas, beams and
+# blasts can't.
+An event can be gate-crossing.
+Creature attacks can be gate-crossing.
+Infection exposures are gate-crossing.
+Environmental hazards are not gate-crossing.
+Gate events are not gate-crossing.
+Equipment failures are not gate-crossing.
+Team frictions are not gate-crossing.
+
+# --- Decks ------------------------------------------------------------------
+A deck is a kind of thing.
+brief deck, full deck, and long deck are kinds of deck.
+# Brief: a warning, then the race back to the gate.
+A brief deck has a minor early-stage event called its first event.
+A brief deck has a late-stage gate event called its second event.
+# Full: the gate acts up mid-mission; the worst comes at the end.
+A full deck has a minor early-stage event called its first event.
+A full deck has a major mid-stage gate event called its second event.
+A full deck has a late-stage event called its third event.
+# Long: an expedition's worth of trouble.
+A long deck has a minor early-stage event called its first event.
+A long deck has a major mid-stage gate event called its second event.
+A long deck has a major mid-stage event called its third event.
+A long deck has a late-stage event called its fourth event.
+
+# Each mission gets a deck that fits its length. ("trouble", not "event deck":
+# "event" is a noun, and a new word can't start with one.)
+A first-in mission has a brief deck called its trouble.
+A mapping run has a full deck called its trouble.
+A relic recovery has a full deck called its trouble.
+A resource claim has a full deck called its trouble.
+A habitability survey has a long deck called its trouble.
+
+# Tests (run with the command: test)
+Every kind of deck should exist.
+Every kind of event should exist.
+Every kind of gate event should exist.
+Every kind of environmental hazard should exist.
+Minor transit severances should not exist.
+Major busy-line delays should not exist.
+Lethal team frictions should not exist.
+Gate-crossing spore blooms should not exist.
+Gate-crossing gate shutdowns should not exist.
+Minor lethal events should not exist.
+Early-stage late-stage events should not exist.
+Gate-crossing lethal creature attacks should exist.
+Gate-crossing infection exposures should exist.
+Lethal late-stage transit severances should exist.
