@@ -1,0 +1,16 @@
+# =============================================================================
+# Eclipse Phase 2e - GATECRASHING CAMPAIGN
+# Loads the shared generators and every Gatecrashing generator exactly once.
+# Put this one line in the sandbox's Program box:
+#   using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
+#
+# WHAT TO TYPE
+#   imagine a gate link        a gate connection and the world on the far side
+#   imagine 3 worlds           exoplanets on their own
+#   imagine a garden world     a rare Earth-like world (try any world kind or
+#                              adjective: ocean world, gas giant, hostile ...)
+#   test                       runs every generator's tests
+# =============================================================================
+
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/campaign.gen

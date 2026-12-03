@@ -15,5 +15,5 @@ using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
 # --- Firewall (A1-A8) ---
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/campaign.gen
 
-# --- Gatecrashing (B1-B8), not written yet ---
-# using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/campaign.gen
+# --- Gatecrashing (B1-B8; B1-B2 written so far) ---
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/campaign.gen

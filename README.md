@@ -11,7 +11,7 @@ for the **Firewall** Campaign
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
 ```
 
-for the **Gatecrashing** Campaign (not written yet):
+for the **Gatecrashing** Campaign (worlds and gates so far):
 ```angular2html
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
 ```
@@ -40,6 +40,8 @@ then type a command and press Enter, examples of commands below:
 | `imagine 3 sites` | Habitats, colonies and gate outposts with faction, size, mesh and security |
 | `imagine a standard loadout` | A morph and gear within a budget (`shoestring` / `standard` / `lavish`) |
 | `imagine a trio matchup` | A threat adjusted for a team of 3 (`duo` through `sextet`) |
+| `imagine a gate link` | Gatecrashing: a gate connection and the world on the far side |
+| `imagine 3 worlds` | Gatecrashing: exoplanets with star, gravity, air, water, temperature and habitability |
 | `test` | Runs every generator's tests |
  
 Ensure that you are only imagining at most 2 ops or 3 threats at a time; as larger batches can fail with the 
@@ -57,7 +59,7 @@ twice crashes Imaginarium, so shared files are loaded in exactly one place:
 
 Campaign generators never `using` a shared file themselves.
 
-Each folder has its own README describing its generators: [shared/](shared/README.md), [firewall/](firewall/README.md).
+Each folder has its own README describing its generators: [shared/](shared/README.md), [firewall/](firewall/README.md), [gatecrashing/](gatecrashing/README.md).
 
 ```
 main.gen           <- everything: using github/Cogonz/EclipsePhase-Imaginarium-Generators/main.gen
@@ -77,6 +79,11 @@ firewall/
   eye/             A7  Three Eye posts per op: one accurate, one red herring, one either
   complications/   A8  Complications and loyalty tests scaled to the op
   cases/           A5  Investigations: three leads, three clues each
+gatecrashing/
+  main.gen         <- load this: using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
+  campaign.gen     the Gatecrashing generators without shared/
+  worlds/          B2  Exoplanets: star, gravity, atmosphere, water, temperature, tidal lock, habitability
+  gates/           B1  Gate links: source gate, opening, quirks, stability, library entry, destination world  (loads worlds)
 ```
 
 To try a single generator, load `shared` first and then that generator, e.g.

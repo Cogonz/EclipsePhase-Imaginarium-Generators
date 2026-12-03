@@ -1,0 +1,119 @@
+# Eclipse Phase 2e Gatecrashing world generator (B2)
+# The world on the far side of a gate: its star, what kind of world it is,
+# gravity, air, water, temperature, tidal locking and how usable it is.
+# Every other Gatecrashing generator builds on this one.
+# Try: imagine 3 worlds / imagine an ocean world / imagine a garden world
+#
+# Imaginarium can't link a world to a separate star (parts can't refer to
+# each other), so the star is described by the world's own adjectives
+# (F-star ... M-star) plus a subclass number: an "F-star, star subclass: 8"
+# world orbits an F8 star.
+
+A world is a kind of thing.
+rocky world (0.22), super-earth (0.13), ocean world (0.1), ice world (0.15), desert world (0.15), gas giant (0.15), and ice giant (0.1) are kinds of world.
+
+# --- Star -------------------------------------------------------------------
+# Red dwarfs (M) are the most common stars, F the rarest of these four.
+A world is F-star (0.1), G-star (0.2), K-star (0.3), or M-star (0.4).
+A world has a star subclass between 0 and 9.
+# Bodies in the system, including this one.
+A world has a planet count between 1 and 14.
+
+# --- Gravity ----------------------------------------------------------------
+# gravity percent: Earth = 100. Bands must not overlap (LIMITATIONS #12).
+A world is low-gravity, earthlike-gravity, or high-gravity.
+A world has a gravity percent between 10 and 300.
+Low-gravity worlds have a gravity percent between 10 and 69.
+Earthlike-gravity worlds have a gravity percent between 70 and 130.
+High-gravity worlds have a gravity percent between 131 and 300.
+Super-earths are high-gravity.
+Gas giants are not low-gravity.
+Ice giants are earthlike-gravity.
+
+# --- Atmosphere -------------------------------------------------------------
+A world is airless, thin-aired, breathable, toxic, or crushing.
+Gas giants are crushing.
+Ice giants are crushing.
+Ocean worlds are not airless.
+
+# --- Water ------------------------------------------------------------------
+# Liquid surface water, by share of the surface:
+#   dry ~0%, arid <30%, mixed 30-70%, oceanic 70-95%, drowned >95%.
+# Ice worlds count as dry: their water is frozen. Giants have no surface.
+A world is dry, arid, mixed, oceanic, or drowned.
+Ocean worlds are not dry.
+Ocean worlds are not arid.
+Ocean worlds are not mixed.
+Desert worlds are not mixed.
+Desert worlds are not oceanic.
+Desert worlds are not drowned.
+Ice worlds are dry.
+Gas giants are dry.
+Ice giants are dry.
+Airless worlds are not mixed.
+Airless worlds are not oceanic.
+Airless worlds are not drowned.
+
+# --- Temperature ------------------------------------------------------------
+# ("warm", not "hot": "hot opening" is a Firewall arc.)
+A world is frozen, cold, temperate, warm, or scorching.
+Ice worlds are frozen.
+Ice giants are frozen.
+Frozen worlds are not mixed.
+Frozen worlds are not oceanic.
+Frozen worlds are not drowned.
+Desert worlds are not frozen.
+Scorching worlds are not oceanic.
+Scorching worlds are not drowned.
+
+# --- Tidal locking ----------------------------------------------------------
+# A locked world keeps one face to its star: a hot pole, a cold pole and a
+# constant one-way wind between them, as on Sunrise. Close-in worlds around
+# small stars lock; we simplify that to K and M stars.
+A world can be tidally-locked (0.3).
+A world can be windswept (0.3).
+Tidally-locked worlds are windswept.
+F-star worlds are not tidally-locked.
+G-star worlds are not tidally-locked.
+Gas giants are not tidally-locked.
+Ice giants are not tidally-locked.
+
+# --- How usable is it -------------------------------------------------------
+# The book: most gate worlds are of limited use, a few exceptional.
+#   hostile  = nobody lives here without full protection
+#   marginal = survivable with gear and a suited morph
+#   habitable = livable with light gear
+#   garden   = Earth-like, rare and valuable
+A world is hostile (0.5), marginal (0.3), habitable (0.15), or garden (0.05).
+Gas giants are hostile.
+Ice giants are hostile.
+Airless worlds are hostile.
+Crushing worlds are hostile.
+Habitable worlds are not toxic.
+Habitable worlds are not frozen.
+Habitable worlds are not scorching.
+Habitable worlds are not dry.
+Garden worlds are breathable.
+Garden worlds are temperate.
+Garden worlds are earthlike-gravity.
+Garden worlds are not dry.
+Garden worlds are not arid.
+Breathable worlds are not hostile.
+
+# Tests (run with the command: test)
+Every kind of world should exist.
+Low-gravity super-earths should not exist.
+Airless ocean worlds should not exist.
+Oceanic desert worlds should not exist.
+Breathable gas giants should not exist.
+Temperate ice worlds should not exist.
+Tidally-locked G-star worlds should not exist.
+Tidally-locked gas giants should not exist.
+Garden gas giants should not exist.
+Toxic garden worlds should not exist.
+Frozen habitable worlds should not exist.
+Drowned airless worlds should not exist.
+Breathable hostile worlds should not exist.
+Garden ocean worlds should exist.
+Tidally-locked windswept M-star worlds should exist.
+Habitable desert worlds should exist.

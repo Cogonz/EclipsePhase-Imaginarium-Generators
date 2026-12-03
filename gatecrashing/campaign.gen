@@ -1,0 +1,13 @@
+# Eclipse Phase 2e Gatecrashing: the campaign's own generators, WITHOUT shared/.
+# Don't load this on its own; load gatecrashing/ (shared + this) or the root
+# main.gen (shared + every campaign.gen).
+
+# --- Frame (B2, B1) ---------------------------------------------------------
+# gates loads worlds: the world comes first because the gate's placement
+# depends on it.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/gates
+
+# --- Still to write ---------------------------------------------------------
+# B3 xenofauna, B4 ruins, B8 colonies    (core content)
+# B5 missions, B6 site maps              (structure)
+# B7 hazards and gate events             (events)

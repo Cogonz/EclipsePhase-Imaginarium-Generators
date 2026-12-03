@@ -1,0 +1,79 @@
+# Eclipse Phase 2e Gatecrashing gate generator (B1)
+# A gate link: which Pandora gate it's dialed from, how big the opening is,
+# its quirks, how far the library entry can be trusted, and the destination
+# world (from worlds, B2) with the destination gate placed to fit that world.
+# Try: imagine a gate link / imagine 2 gate links
+#
+# Placement is an adjective on the WORLD (surface-gated, undersea-gated, ...)
+# rather than on the link, because a rule can only compare adjectives of the
+# same thing: "no undersea gate on a dry world" has to be a rule about worlds.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/worlds
+
+# --- Where the destination gate sits (on the world) -------------------------
+A world is surface-gated (0.35), orbit-gated (0.2), cloudtop-gated (0.1), undersea-gated (0.1), underground-gated (0.15), or biomass-gated (0.1).
+# Giants have no surface: the gate floats in orbit or the upper atmosphere.
+Gas giants are not surface-gated.
+Gas giants are not undersea-gated.
+Gas giants are not underground-gated.
+Gas giants are not biomass-gated.
+Ice giants are not surface-gated.
+Ice giants are not undersea-gated.
+Ice giants are not underground-gated.
+Ice giants are not biomass-gated.
+# Only giants and thick-aired worlds have cloud tops to hold a gate.
+Airless worlds are not cloudtop-gated.
+Thin-aired worlds are not cloudtop-gated.
+# Undersea and floating-biomass gates need open water.
+Dry worlds are not undersea-gated.
+Arid worlds are not undersea-gated.
+Dry worlds are not biomass-gated.
+Arid worlds are not biomass-gated.
+Frozen worlds are not biomass-gated.
+Airless worlds are not biomass-gated.
+
+# Nexus worlds hold several gates (Portal has six within 1 km; Sunrise seven
+# along its twilight band). B8 colonies use this.
+A world can be multi-gated (0.1).
+
+# --- The link ---------------------------------------------------------------
+A gate link is a kind of thing.
+A gate link has a world called its destination.
+
+# Which gate in (or beyond) the solar system it's dialed from.
+A gate link is Pandora-sourced (0.35), Martian-sourced (0.2), Vulcanoid-sourced (0.15), Fissure-sourced (0.1), Discord-sourced (0.1), or nexus-sourced (0.1).
+
+# Opening size. Through a narrow opening vehicles must be taken apart and
+# carried through. ("medium-width", not "standard": "standard loadout" exists.)
+A gate link is narrow, medium-width, or wide.
+A gate link can be vehicle-passable.
+Wide gate links are vehicle-passable.
+Narrow gate links are not vehicle-passable.
+
+# Connection quirks.
+#   busy-signal   = sometimes won't connect because something else is using it
+#   timed         = opens and closes on a schedule
+#   remote-lockout = someone at the far end can shut it
+A gate link is reliable (0.4), busy-signal (0.2), timed (0.2), or remote-lockout (0.2).
+
+# Whether the address keeps working. A drifting link may stop connecting:
+# teams get stranded.
+A gate link is stable (0.6) or drifting (0.4).
+
+# The gate library entry vs the truth (the destination is the truth).
+#   correctly-indexed  = the entry describes this world
+#   mislabeled         = the entry describes some other world
+#   partially-decoded  = only part of the entry has been read; the hint is vague
+A gate link is correctly-indexed (0.3), mislabeled (0.3), or partially-decoded (0.4).
+Drifting gate links are not correctly-indexed.
+
+# Tests (run with the command: test)
+Surface-gated gas giants should not exist.
+Undersea-gated dry worlds should not exist.
+Biomass-gated frozen worlds should not exist.
+Cloudtop-gated airless worlds should not exist.
+Vehicle-passable narrow gate links should not exist.
+Correctly-indexed drifting gate links should not exist.
+Cloudtop-gated gas giants should exist.
+Undersea-gated ocean worlds should exist.
+Biomass-gated oceanic worlds should exist.
+Wide timed gate links should exist.

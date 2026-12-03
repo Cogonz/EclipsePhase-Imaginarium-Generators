@@ -1,0 +1,68 @@
+# Gatecrashing campaign generators (B1–B8)
+
+Generators for the *Eclipse Phase* 2e **Gatecrashing** campaign. The players
+are a gatecrashing team sent through the Pandora gates to explore unknown
+worlds. Teams are kitted out by a finance department, race a check-in
+deadline, and may not get home.
+
+**Status:** B2 (worlds) and B1 (gates) are done. B3–B8 are still to write.
+
+## Loading
+
+```
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
+```
+
+`main.gen` loads the shared generators (`../shared`) and then `campaign.gen`.
+`campaign.gen` loads the Gatecrashing generators listed below, without the
+shared ones. The repository's root `main.gen` uses `campaign.gen` too, so the
+shared generators are only ever loaded once.
+
+## What to type
+
+| Command | What you get |
+| --- | --- |
+| `imagine a gate link` | A gate connection: where it's dialed from, opening size, quirks, stability, how far the library entry can be trusted, and the destination world |
+| `imagine 3 worlds` | Exoplanets with star, gravity, air, water, temperature, tidal lock, habitability and gate placement |
+| `imagine a gas giant`, `imagine a garden world` | A world of a given kind or with a given property |
+| `test` | Runs every Gatecrashing and shared test |
+
+## Contents
+
+| Folder | ID | What it makes | Loads |
+| --- | --- | --- | --- |
+| `worlds/` | B2 | **Worlds.** Kind (rocky world, super-earth, ocean world, ice world, desert world, gas giant, ice giant). The star's class (F, G, K or M) and subclass, and the planet count. Gravity, as a band and a percentage of Earth's. Atmosphere, surface water, temperature, whether it's tidally locked, and how usable it is (hostile, marginal, habitable or garden). The rules keep these consistent: an ocean world isn't airless, an ice world isn't temperate, a garden world is breathable and temperate. | — |
+| `gates/` | B1 | **Gate links.** The source gate (Pandora, Martian, Vulcanoid, Fissure, Discord or an extrasolar nexus). Opening size, and whether vehicles fit. Connection quirks (busy signal, timed, remote lockout). Whether the address is stable or drifting. Whether the library entry is correct, mislabeled or only partly decoded. A destination world, whose gate placement (surface, orbit, cloud tops, undersea, underground, floating biomass) fits that world. | `worlds` |
+
+## Planned
+
+| ID | Generator | Uses |
+| --- | --- | --- |
+| B3 | Xenoecology and xenofauna | worlds, shared threats (S1), encounters (S4) |
+| B4 | Alien ruins and artifacts | worlds |
+| B8 | Colonies and outposts | worlds, gates, shared sites (S2) |
+| B5 | First-in missions and contracts | shared loadouts (S3) |
+| B6 | Exploration site maps | worlds, missions |
+| B7 | Hazards and gate events | gates, shared threats and encounters |
+
+## Design notes
+
+- **Gate placement is a property of the world, not the link.** A rule can only
+  compare properties of the same thing, so "no undersea gate on a dry world"
+  has to be a rule about worlds. `gates` adds the placement adjectives to
+  `world`.
+- **The star is described on the world.** Parts can't refer to each other, so
+  a separate star couldn't constrain the world (an F star can't make its world
+  tidally locked). The world carries `F-star` … `M-star` plus a `star subclass`
+  number: `G-star, star subclass: 2` means a G2 star.
+- **Truth vs. library entry.** The destination world is the truth.
+  `mislabeled` and `partially-decoded` say how the gate library's entry differs
+  from it. Drifting links are never correctly indexed.
+- **Names avoid collisions** with Firewall and shared words: `warm`, not `hot`
+  (`hot opening` is a Firewall arc); `medium-width`, not `standard`
+  (`standard loadout` is shared).
+- Weights like `garden (0.05)` set how likely each option is, but other rules
+  can push results away from them, so small batches won't match the
+  percentages exactly.
+
+See [LIMITATIONS.md](../LIMITATIONS.md) for the full list of Imaginarium limits.
