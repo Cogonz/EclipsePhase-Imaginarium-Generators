@@ -6,10 +6,11 @@
 #
 # Names avoid starting with existing words: "rival server" is already an
 # adversary in servers (so it's a "turf dispute"), and "proxy" is a noun in
-# proxies (so the proxy-silence problem is a "comms blackout").
+# proxies (so the proxy-silence problem is a "comms blackout"), and "morph" is
+# a noun in shared/loadouts (so the morph problem is a "sleeve shortage").
 
 A complication is a kind of thing.
-morph shortage, credit shortfall, intel leak, turf dispute, Ozma mole, local crackdown, blown cover, comms blackout, and unexpected player are kinds of complication.
+sleeve shortage, credit shortfall, intel leak, turf dispute, Ozma mole, local crackdown, blown cover, comms blackout, and unexpected player are kinds of complication.
 
 A complication is minor or major.
 # Timing. The explicit "not" rules are needed: without them a part declared
@@ -22,7 +23,7 @@ Mid-stage complications are not early-stage.
 
 # Support must not become a deus ex machina: these cut the cell off from help.
 A complication can be support-cutting.
-Morph shortages are support-cutting.
+Sleeve shortages are support-cutting.
 Credit shortfalls are support-cutting.
 Comms blackouts are support-cutting.
 Intel leaks are not support-cutting.

@@ -1,0 +1,130 @@
+# Eclipse Phase 2e morph and gear loadout generator (S3).
+# Shared by Firewall (what a proxy issues for an op, A3) and Gatecrashing
+# (what finance approves for a mission, B5).
+# Try: imagine a shoestring loadout / imagine a lavish loadout / imagine 4 morphs
+#
+# Imaginarium has no arithmetic, so a budget can't be a sum of item costs
+# (see LIMITATIONS.md #5). Instead every morph and kit has a price tier, and
+# each loadout kind only takes items from its tier. Tiers are our grouping of
+# the core book's morph and gear costs, not exact Morph Point values.
+# Campaigns add mission fit by declaring their own parts, e.g.
+#   A first-in mission has a vacuum-ready morph called its morph.
+
+A morph is a kind of thing.
+
+flat, splicer, exalt, olympian, bouncer, ruster, fury, worker pod, novacrab, synth, flexbot, reaper, and infomorph are kinds of morph.
+The plural of worker pod is worker pods.
+The plural of novacrab is novacrabs.
+The plural of synth is synths.
+The plural of flexbot is flexbots.
+The plural of reaper is reapers.
+The plural of infomorph is infomorphs.
+The plural of fury is furies.
+The plural of flat is flats.
+
+# Body type. ("robotic", not "synthetic": "synth" is a morph.)
+A morph is biological, pod-grown, robotic, or digital.
+Flats are biological.
+Splicers are biological.
+Exalts are biological.
+Olympians are biological.
+Bouncers are biological.
+Rusters are biological.
+Furies are biological.
+Worker pods are pod-grown.
+Novacrabs are pod-grown.
+Synths are robotic.
+Flexbots are robotic.
+Reapers are robotic.
+Infomorphs are digital.
+
+# Price tier.
+A morph is cheap, mid-priced, or pricey.
+Cheap morphs are not mid-priced.
+Cheap morphs are not pricey.
+Mid-priced morphs are not pricey.
+Flats are cheap.
+Splicers are cheap.
+Exalts are mid-priced.
+Olympians are mid-priced.
+Bouncers are mid-priced.
+Rusters are mid-priced.
+Furies are pricey.
+Worker pods are cheap.
+Novacrabs are mid-priced.
+Synths are cheap.
+Flexbots are mid-priced.
+Reapers are pricey.
+Infomorphs are cheap.
+
+# Survives vacuum without a suit: every robotic morph, plus the novacrab pod.
+A morph can be vacuum-ready.
+Flats are not vacuum-ready.
+Splicers are not vacuum-ready.
+Exalts are not vacuum-ready.
+Olympians are not vacuum-ready.
+Bouncers are not vacuum-ready.
+Rusters are not vacuum-ready.
+Furies are not vacuum-ready.
+Worker pods are not vacuum-ready.
+Novacrabs are vacuum-ready.
+Synths are vacuum-ready.
+Flexbots are vacuum-ready.
+Reapers are vacuum-ready.
+Infomorphs are not vacuum-ready.
+
+# Built for fighting.
+A morph can be combat-built.
+Flats are not combat-built.
+Splicers are not combat-built.
+Exalts are not combat-built.
+Olympians are not combat-built.
+Bouncers are not combat-built.
+Rusters are not combat-built.
+Furies are combat-built.
+Worker pods are not combat-built.
+Novacrabs are not combat-built.
+Synths are not combat-built.
+Flexbots are not combat-built.
+Reapers are combat-built.
+Infomorphs are not combat-built.
+
+# Gear kits.
+A kit is a kind of thing.
+survival kit, medical kit, hacking kit, infiltration kit, science kit, exploration kit, and combat kit are kinds of kit.
+A kit is cheap, mid-priced, or pricey.
+Cheap kits are not mid-priced.
+Cheap kits are not pricey.
+Mid-priced kits are not pricey.
+Survival kits are cheap.
+Medical kits are cheap.
+Hacking kits are mid-priced.
+Infiltration kits are mid-priced.
+Science kits are mid-priced.
+Exploration kits are pricey.
+Combat kits are pricey.
+
+# Loadouts by budget. Parts need a specific kind to attach (LIMITATIONS.md #3),
+# so budget is a kind of loadout, not an adjective.
+A loadout is a kind of thing.
+shoestring loadout (0.4), standard loadout (0.45), and lavish loadout (0.15) are kinds of loadout.
+A shoestring loadout has a cheap morph called its morph.
+A shoestring loadout has a cheap kit called its gear.
+A standard loadout has a mid-priced morph called its morph.
+A standard loadout has a mid-priced kit called its gear.
+A standard loadout has a cheap kit called its spare gear.
+A lavish loadout has a pricey morph called its morph.
+A lavish loadout has a pricey kit called its gear.
+A lavish loadout has a mid-priced kit called its spare gear.
+
+# Tests (run with the command: test)
+Every kind of morph should exist.
+Every kind of kit should exist.
+Every kind of loadout should exist.
+Cheap pricey morphs should not exist.
+Vacuum-ready flats should not exist.
+Robotic biological morphs should not exist.
+Combat-built synths should not exist.
+Pricey survival kits should not exist.
+Vacuum-ready pod-grown morphs should exist.
+Vacuum-ready combat-built morphs should exist.

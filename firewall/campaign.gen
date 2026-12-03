@@ -1,0 +1,21 @@
+# Eclipse Phase 2e Firewall: the campaign's own generators, WITHOUT shared/.
+# Don't load this on its own; load firewall/ (shared + this) or the root
+# main.gen (shared + every campaign.gen).
+#
+# Load order matters: eye and complications add to ops, so they come after
+# arcs (which loads ops).
+
+# --- The organization (A1, A2) ----------------------------------------------
+# proxies loads servers.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/proxies
+
+# --- The op (A3, A6; its threat is shared S1) -------------------------------
+# arcs loads ops.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/arcs
+
+# --- During the op (A7, A8) -------------------------------------------------
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/eye
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/complications
+
+# --- The investigation (A5) -------------------------------------------------
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/cases

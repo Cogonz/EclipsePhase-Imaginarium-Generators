@@ -1,0 +1,71 @@
+# Eclipse Phase 2e encounter balancer (S4).
+# Threat levels assume a team of 4 PCs with mixed skills; the NPC & Threat
+# Rules say to shift threat skills by about 10-20 or change their numbers for
+# other teams. A matchup is one encounter for a team of a given size: it
+# imagines the foe and says how to adjust it.
+#   eased      = foe skills -20      thinned       = fewer foes than written
+#   softened   = foe skills -10      full-strength = numbers as written
+#   as-written = no change           reinforced    = more foes than written
+#   hardened   = foe skills +10
+#   brutal     = foe skills +20
+# Try: imagine a trio matchup / imagine a quintet matchup
+# Needs the threat generator (shared/x-threat); load through shared/.
+#
+# The noun is "matchup", not "encounter": "encounter count" (arcs) exists, and
+# a new word can't start with an existing one.
+
+A matchup is a kind of thing.
+duo matchup, trio matchup, quartet matchup, quintet matchup, and sextet matchup are kinds of matchup.
+A duo matchup has a threat called its foe.
+A trio matchup has a threat called its foe.
+A quartet matchup has a threat called its foe.
+A quintet matchup has a threat called its foe.
+A sextet matchup has a threat called its foe.
+
+A matchup is eased, softened, as-written, hardened, or brutal.
+A matchup is thinned, full-strength, or reinforced.
+
+# 2 PCs: about -20 in all. Either skills -20, or skills -10 and fewer foes.
+Duo matchups are not as-written.
+Duo matchups are not hardened.
+Duo matchups are not brutal.
+Duo matchups are not reinforced.
+Eased duo matchups are full-strength.
+Softened duo matchups are thinned.
+# 3 PCs: about -10. Either skills -10, or fewer foes.
+Trio matchups are not eased.
+Trio matchups are not hardened.
+Trio matchups are not brutal.
+Trio matchups are not reinforced.
+Softened trio matchups are full-strength.
+As-written trio matchups are thinned.
+# 4 PCs: the book's baseline.
+Quartet matchups are as-written.
+Quartet matchups are full-strength.
+# 5 PCs: about +10. Either skills +10, or more foes.
+Quintet matchups are not eased.
+Quintet matchups are not softened.
+Quintet matchups are not brutal.
+Quintet matchups are not thinned.
+Hardened quintet matchups are full-strength.
+As-written quintet matchups are reinforced.
+# 6 PCs: about +20. Either skills +20, or skills +10 and more foes.
+Sextet matchups are not eased.
+Sextet matchups are not softened.
+Sextet matchups are not as-written.
+Sextet matchups are not thinned.
+Brutal sextet matchups are full-strength.
+Hardened sextet matchups are reinforced.
+
+# Tests (run with the command: test)
+Every kind of matchup should exist.
+Brutal duo matchups should not exist.
+Reinforced trio matchups should not exist.
+Hardened quartet matchups should not exist.
+Thinned quartet matchups should not exist.
+Eased quintet matchups should not exist.
+Thinned sextet matchups should not exist.
+Thinned softened duo matchups should exist.
+Full-strength eased duo matchups should exist.
+Reinforced hardened sextet matchups should exist.
+Reinforced brutal sextet matchups should not exist.

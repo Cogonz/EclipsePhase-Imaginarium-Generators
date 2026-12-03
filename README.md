@@ -11,9 +11,14 @@ for the **Firewall** Campaign
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
 ```
 
-for the **Gatecrashing** Campaign:
+for the **Gatecrashing** Campaign (not written yet):
 ```angular2html
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
+```
+
+for the **shared** generators only (threats, sites, loadouts, encounter balancing):
+```angular2html
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
 ```
 
 or, for every campaign in this repository:
@@ -27,10 +32,14 @@ then type a command and press Enter, examples of commands below:
 
 | Command | What you get |
 | --- | --- |
-| `imagine a containment` | An op with its target threat, story arc, Eye feed and complications |
+| `imagine a containment` | An op with its target threat, site, issued loadout, story arc, Eye feed and complications |
 | `imagine 2 sweeps` / `investigations` / `containments`, `imagine a last stand` | Ops by danger level (yellow / orange / red / ultraviolet threat) |
 | `imagine 3 servers` | Firewall servers with their proxy rosters |
 | `imagine a psi contagion` | An investigation (three leads, three clues each) |
+| `imagine 3 threats` | Threats with level, stats, armor and Stress Value |
+| `imagine 3 sites` | Habitats, colonies and gate outposts with faction, size, mesh and security |
+| `imagine a standard loadout` | A morph and gear within a budget (`shoestring` / `standard` / `lavish`) |
+| `imagine a trio matchup` | A threat adjusted for a team of 3 (`duo` through `sextet`) |
 | `test` | Runs every generator's tests |
  
 Ensure that you are only imagining at most 2 ops or 3 threats at a time; as larger batches can fail with the 
@@ -38,27 +47,45 @@ Ensure that you are only imagining at most 2 ops or 3 threats at a time; as larg
 
 ## Repository Layout
 
-`main.gen` at the top loads every campaign. Each campaign has its own folder. Its `main.gen` loads every generator in that
-campaign exactly once, and each generator lives in its own subfolder.
+Generators used by more than one campaign live in `shared/`. Loading a file
+twice crashes Imaginarium, so shared files are loaded in exactly one place:
+
+- `shared/main.gen` loads the four shared generators.
+- Each campaign's `campaign.gen` loads that campaign's own generators, **without** `shared/`.
+- Each campaign's `main.gen` = `shared` + its `campaign.gen`.
+- The root `main.gen` = `shared` + every campaign's `campaign.gen`.
+
+Campaign generators never `using` a shared file themselves.
 
 ```
 main.gen           <- everything: using github/Cogonz/EclipsePhase-Imaginarium-Generators/main.gen
+shared/
+  main.gen         <- using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
+  x-threat/        S1  Threats: type, level, stats, group size, armor, Stress Value, what's known
+  sites/           S2  Habitats, colonies and gate outposts: region, faction, size, mesh, security
+  loadouts/        S3  Morphs and gear kits by price tier; shoestring / standard / lavish loadouts
+  encounters/      S4  Matchups: a threat adjusted for teams of 2-6 PCs     (needs x-threat)
 firewall/
   main.gen         <- load this: using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
+  campaign.gen     the Firewall generators without shared/ (used by the two loaders above)
   servers/         A1  Firewall servers: region, philosophy, focus, operation, ally, enemy
   proxies/         A2  Router, vector, register and specialist for each server   (loads servers)
-  x-threat/        A4  Threats: type, level, stats, group size, armor, Stress Value, Firewall's knowledge
-  ops/             A3  Op briefings by danger level, with a flawed briefing        (loads x-threat)
+  ops/             A3  Op briefings: target threat, site, issued loadout, flawed briefing
   arcs/            A6  A four-session story arc for every op                       (loads ops)
   eye/             A7  Three Eye posts per op: one accurate, one red herring, one either
   complications/   A8  Complications and loyalty tests scaled to the op
   cases/           A5  Investigations: three leads, three clues each
 ```
 
-You can also load a single generator, e.g.
-`using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/servers`.
-`eye` and `complications` add to ops without loading it (loading a file twice
-crashes Imaginarium), so load them through `firewall`.
+To try a single generator, load `shared` first and then that generator, e.g.
+
+```angular2html
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/ops
+```
+
+`servers`, `proxies` and `cases` don't need `shared`. `eye` and `complications`
+add to ops without loading it, so load them through `firewall`.
 
 ## Limitations and future improvements
 

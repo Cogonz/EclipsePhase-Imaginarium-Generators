@@ -1,7 +1,7 @@
 # Eclipse Phase 2e Firewall op briefing generator (A3)
-# Tested in the Imaginarium sandbox, 2026-12-02: all 16 tests pass, and each op
-# kind gets a target of the right level. Needs the threats fix (red durability
-# 51-100) or investigations can come out with a "red" target.
+# Needs the shared generators (threats, sites, loadouts). It doesn't load them
+# itself, because loading a file twice crashes Imaginarium: load it through
+# firewall/ (which loads shared/ first), or put shared/ before it.
 #
 # HOW TO USE: imagine a specific kind, not "ops". Parts only attach when you
 # imagine the kind that declares them, so "imagine 2 ops" gives no targets.
@@ -11,7 +11,6 @@
 #   imagine a last stand      extinction-level, ultraviolet threat
 # Imagine at most 2 at a time; bigger batches can fail with
 # "maybe there's a contradiction?" because of the threat's number ranges.
-using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/x-threat
 
 An op is a kind of thing.
 
@@ -24,27 +23,18 @@ An investigation has an orange threat called its target.
 A containment has a red threat called its target.
 A last stand has an ultraviolet threat called its target.
 
-# Region and who controls the area (Core Campaigns: inner system vs outer system).
-An op is sunward or rimward.
-An op is Consortium-controlled, Morningstar-controlled, hypercorp-controlled, Jovian-controlled, Titanian-controlled, anarchist-controlled, or brinker-controlled.
-Consortium-controlled ops are sunward.
-Morningstar-controlled ops are sunward.
-Hypercorp-controlled ops are sunward.
-Jovian-controlled ops are rimward.
-Titanian-controlled ops are rimward.
-Anarchist-controlled ops are rimward.
-Brinker-controlled ops are rimward.
+# Where it happens: a site from shared/sites (region, faction, size, mesh,
+# security). The part is called "venue" because "location-focused" (eye)
+# would collide with a part named "location".
+An op has a site called its venue.
 
-# Where it happens. Morningstar = Venus aerostats, Titanians = Titan,
-# Jovians = Jupiter's moons and stations, brinkers = asteroids and stations.
-An op is station-based, cylinder-based, asteroid-based, moon-based, surface-based, or aerostat-based.
-Morningstar-controlled ops are aerostat-based.
-Aerostat-based ops are Morningstar-controlled.
-Titanian-controlled ops are moon-based.
-Jovian-controlled ops are moon-based or station-based.
-Brinker-controlled ops are asteroid-based or station-based.
+# What the proxy issues, from shared/loadouts: bigger ops get bigger budgets.
+A sweep has a shoestring loadout called its issue.
+An investigation has a standard loadout called its issue.
+A containment has a standard loadout called its issue.
+A last stand has a lavish loadout called its issue.
 
-# Support follows criticality: a big gear cache means a hard op.
+# Backup beyond the gear: a big cache or reinforcements means a hard op.
 An op is lightly-supported, normally-supported, or heavily-supported.
 Sweeps are lightly-supported or normally-supported.
 Last stands are heavily-supported.
@@ -68,12 +58,10 @@ research team, contract crew, tourist group, security detail, and transport crew
 An op has a cover called its cover story.
 
 # Tests (run with the command: test)
+# (Region and faction tests moved to shared/sites with the rules.)
 Every kind of op should exist.
 Every kind of cover should exist.
 Heavily-supported sweeps should not exist.
 Accurately-briefed last stands should not exist.
 Accurately-briefed locally-compromised ops should not exist.
-Rimward Consortium-controlled ops should not exist.
-Sunward Titanian-controlled ops should not exist.
-Aerostat-based Jovian-controlled ops should not exist.
 Locally-opposed misidentified containments should exist.

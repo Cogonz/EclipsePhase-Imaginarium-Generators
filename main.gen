@@ -6,13 +6,14 @@
 # To use one campaign only, load its folder instead, e.g.
 #   using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
 #
-# Shared generators (S1-S4, e.g. x-threat) must be loaded exactly once:
-# loading the same file twice crashes Imaginarium. When Gatecrashing reuses
-# them, they'll move to shared/ and be loaded only here, not by either
-# campaign's main.gen.
+# Loading a file twice crashes Imaginarium, so this loads shared/ once and then
+# each campaign's campaign.gen (its generators without shared/), not the
+# campaigns' main.gen files, which would each load shared/ again.
+
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
 
 # --- Firewall (A1-A8) ---
-using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall/campaign.gen
 
 # --- Gatecrashing (B1-B8), not written yet ---
-# using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
+# using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/campaign.gen

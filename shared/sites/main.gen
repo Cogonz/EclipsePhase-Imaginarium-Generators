@@ -1,0 +1,120 @@
+# Eclipse Phase 2e site generator (S2): where an op or mission happens.
+# Shared by Firewall (op locations, A3) and Gatecrashing (staging posts, B8).
+# Try: imagine 3 sites / imagine 2 aerostats / imagine a gate outpost
+# Load through shared/ (or firewall/, gatecrashing/), not on its own twice.
+
+A site is a kind of thing.
+# The noun is "site", not "habitat": "habitat-based" (a threat niche) already
+# exists, and a new word can't start with an existing one.
+cluster habitat (0.15), cylinder habitat (0.15), torus habitat (0.15), asteroid habitat (0.15), tin can (0.1), moon colony (0.1), surface colony (0.08), aerostat (0.06), and gate outpost (0.06) are kinds of site.
+The plural of tin can is tin cans.
+The plural of moon colony is moon colonies.
+The plural of surface colony is surface colonies.
+
+# Region: inner system (sunward) or outer system (rimward).
+A site is sunward or rimward.
+Aerostats are sunward.
+Moon colonies are rimward.
+
+# Who runs it. Gatekeeper controls the Pandora gate; the Argonauts and the
+# Gatecrashers' Guild run their own outposts.
+A site is Consortium-controlled, Morningstar-controlled, hypercorp-controlled, Jovian-controlled, Titanian-controlled, anarchist-controlled, brinker-controlled, Gatekeeper-controlled, Argonaut-controlled, or Guild-controlled.
+Consortium-controlled sites are sunward.
+Morningstar-controlled sites are sunward.
+Hypercorp-controlled sites are sunward.
+Jovian-controlled sites are rimward.
+Titanian-controlled sites are rimward.
+Anarchist-controlled sites are rimward.
+Brinker-controlled sites are rimward.
+# Morningstar = Venus aerostats, and every aerostat is theirs.
+Aerostats are Morningstar-controlled.
+Cluster habitats are not Morningstar-controlled.
+Cylinder habitats are not Morningstar-controlled.
+Torus habitats are not Morningstar-controlled.
+Asteroid habitats are not Morningstar-controlled.
+Tin cans are not Morningstar-controlled.
+Moon colonies are not Morningstar-controlled.
+Surface colonies are not Morningstar-controlled.
+Gate outposts are not Morningstar-controlled.
+# Titanians live on Titan.
+Cluster habitats are not Titanian-controlled.
+Cylinder habitats are not Titanian-controlled.
+Torus habitats are not Titanian-controlled.
+Asteroid habitats are not Titanian-controlled.
+Tin cans are not Titanian-controlled.
+Surface colonies are not Titanian-controlled.
+# Brinkers live in small, remote stations and rocks.
+Cylinder habitats are not brinker-controlled.
+Torus habitats are not brinker-controlled.
+Moon colonies are not brinker-controlled.
+Surface colonies are not brinker-controlled.
+# Gate factions only run gate outposts, and gate outposts are only run by
+# them, the hypercorps, or anarchists.
+Cluster habitats are not Gatekeeper-controlled.
+Cylinder habitats are not Gatekeeper-controlled.
+Torus habitats are not Gatekeeper-controlled.
+Asteroid habitats are not Gatekeeper-controlled.
+Tin cans are not Gatekeeper-controlled.
+Moon colonies are not Gatekeeper-controlled.
+Surface colonies are not Gatekeeper-controlled.
+Cluster habitats are not Argonaut-controlled.
+Cylinder habitats are not Argonaut-controlled.
+Torus habitats are not Argonaut-controlled.
+Asteroid habitats are not Argonaut-controlled.
+Tin cans are not Argonaut-controlled.
+Moon colonies are not Argonaut-controlled.
+Surface colonies are not Argonaut-controlled.
+Cluster habitats are not Guild-controlled.
+Cylinder habitats are not Guild-controlled.
+Torus habitats are not Guild-controlled.
+Asteroid habitats are not Guild-controlled.
+Tin cans are not Guild-controlled.
+Moon colonies are not Guild-controlled.
+Surface colonies are not Guild-controlled.
+Gate outposts are not Consortium-controlled.
+Gate outposts are not Jovian-controlled.
+Gate outposts are not Titanian-controlled.
+Gate outposts are not brinker-controlled.
+
+# Size. Rough populations: hamlet up to 1,000; town up to 100,000;
+# city up to a few million; metropolis more.
+A site is hamlet-sized, town-sized, city-sized, or metropolis-sized.
+Tin cans are hamlet-sized.
+Gate outposts are not city-sized.
+Gate outposts are not metropolis-sized.
+Asteroid habitats are not metropolis-sized.
+Surface colonies are not metropolis-sized.
+Cylinder habitats are not hamlet-sized.
+Brinker-controlled sites are not city-sized.
+Brinker-controlled sites are not metropolis-sized.
+
+# Mesh coverage.
+A site is well-networked, patchily-networked, or off-grid.
+Hypercorp-controlled sites are well-networked.
+Consortium-controlled sites are well-networked.
+Tin cans are not well-networked.
+Metropolis-sized sites are not off-grid.
+City-sized sites are not off-grid.
+
+# Security.
+A site is lax, watchful, or locked-down.
+Anarchist-controlled sites are not locked-down.
+Jovian-controlled sites are not lax.
+Gatekeeper-controlled sites are not lax.
+
+# Tests (run with the command: test)
+Every kind of site should exist.
+Sunward Jovian-controlled sites should not exist.
+Rimward Consortium-controlled sites should not exist.
+Rimward aerostats should not exist.
+Hypercorp-controlled aerostats should not exist.
+Titanian-controlled tin cans should not exist.
+Guild-controlled torus habitats should not exist.
+Consortium-controlled gate outposts should not exist.
+Metropolis-sized tin cans should not exist.
+Locked-down anarchist-controlled sites should not exist.
+Off-grid hypercorp-controlled sites should not exist.
+Off-grid metropolis-sized sites should not exist.
+Guild-controlled gate outposts should exist.
+Titanian-controlled moon colonies should exist.
+Anarchist-controlled gate outposts should exist.

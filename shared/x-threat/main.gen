@@ -1,4 +1,5 @@
-# Eclipse Phase 2e x-threat generator (A4 / S1)
+# Eclipse Phase 2e threat generator (S1, used by Firewall A4 and Gatecrashing B3)
+# Shared: load it through shared/, never directly and never twice.
 # Tested in the Imaginarium sandbox, 2026-12-02: all 36 tests pass; imagine 3
 # threats works; ops, and servers loaded alongside, still work on top of it.
 # Imagine at most 3 threats at a time: bigger batches can fail with

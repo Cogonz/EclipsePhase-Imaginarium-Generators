@@ -48,7 +48,7 @@ Each limitation was found by testing in the
 
 | # | Limitation | Our workaround |
 | --- | --- | --- |
-| 18 | **Loading the same file twice crashes** (`AddingDuplicateWithKey`). | Each campaign's `main.gen` loads every file exactly once; `eye` and `complications` extend ops without loading it. Shared generators will be loaded only by the root `main.gen`. |
+| 18 | **Loading the same file twice crashes** (`AddingDuplicateWithKey`). | Shared generators live in `shared/` and are loaded only by `shared/main.gen`. Each campaign splits into `campaign.gen` (its own generators, no shared files) and `main.gen` (shared + campaign.gen), so the root `main.gen` can load shared once plus every campaign.gen. Campaign files never load shared files, so they can't be loaded on their own without `shared` first. |
 | 19 | **A bare repo path isn't accepted** (`using github/owner/repo` errors: a path is required). | The root loader is `.../main.gen`. |
 | 20 | **GitHub caches raw files for about 5 minutes**, so a push isn't visible right away. (GitHub behavior, not Imaginarium.) | Wait before retesting. |
 
@@ -57,9 +57,9 @@ Each limitation was found by testing in the
 Ordered by how much each would expand what these generators can do.
 
 1. **Load-once `using`.** Skip a file that's already loaded instead of
-   crashing. Needed before Gatecrashing can share x-threat and other S-series
-   generators with Firewall while each campaign still loads on its own.
-   *(Fixes 18.)*
+   crashing. Today shared generators only work through the loader split in
+   #18. Load-once `using` would remove that split and let each generator
+   load what it needs, so any single file could be loaded on its own. *(Fixes 18.)*
 2. **References between parts** (e.g. `its target's level`, `the op's
    region`). Would let Eye posts, complications and cases describe the op's
    actual threat instead of being generated separately. *(Fixes 4.)*

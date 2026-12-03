@@ -1,0 +1,19 @@
+# Eclipse Phase 2e: shared generators (S1-S4), used by every campaign.
+#   using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared
+#
+# Each campaign's main.gen loads this file first, then the campaign's own
+# generators (campaign.gen). Campaign generators never load shared files
+# themselves, so nothing is loaded twice (which crashes Imaginarium).
+#
+# WHAT TO TYPE
+#   imagine 3 threats              S1: threats with level, stats, Stress Value
+#   imagine 3 sites                S2: habitats, colonies and gate outposts
+#   imagine a standard loadout     S3: a morph and gear within a budget
+#   imagine a trio matchup         S4: a threat adjusted for a 3-PC team
+#   test                           runs the shared tests
+
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared/x-threat
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared/sites
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared/loadouts
+# encounters needs x-threat, so it comes after it.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/shared/encounters
