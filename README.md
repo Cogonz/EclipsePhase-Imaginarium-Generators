@@ -57,6 +57,8 @@ twice crashes Imaginarium, so shared files are loaded in exactly one place:
 
 Campaign generators never `using` a shared file themselves.
 
+Each folder has its own README describing its generators: [shared/](shared/README.md), [firewall/](firewall/README.md).
+
 ```
 main.gen           <- everything: using github/Cogonz/EclipsePhase-Imaginarium-Generators/main.gen
 shared/
