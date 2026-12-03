@@ -31,10 +31,10 @@ Load order matters: `encounters` uses threats, so it comes after `x-threat`.
 
 | Shared | Firewall | Gatecrashing (planned) |
 | --- | --- | --- |
-| S1 threats | A3 op targets, A4 | B3 xenofauna, B7 hazards |
+| S1 threats | A3 op targets, A4 | B3 food-web creatures, B7 hazards (planned) |
 | S2 sites | A3 op venue | B8 colonies and outposts |
 | S3 loadouts | A3 issued gear | B5 mission budget |
-| S4 encounters | any op encounter | B3, B7 |
+| S4 encounters | any op encounter | B3 creatures, B7 (planned) |
 
 ## Design notes
 

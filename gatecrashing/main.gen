@@ -9,6 +9,11 @@
 #   imagine 3 worlds           exoplanets on their own
 #   imagine a garden world     a rare Earth-like world (try any world kind or
 #                              adjective: ocean world, gas giant, hostile ...)
+#   imagine a marine web       a food web: producer, grazer, predator, apex.
+#                              Match the world's life type: sea-teeming ->
+#                              marine web, land- -> land web, sky- -> sky web,
+#                              ice- -> sub-ice web, twilight- -> twilight web.
+#                              Imagine one web at a time.
 #   test                       runs every generator's tests
 # =============================================================================
 

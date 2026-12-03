@@ -11,7 +11,7 @@ for the **Firewall** Campaign
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
 ```
 
-for the **Gatecrashing** Campaign (worlds and gates so far):
+for the **Gatecrashing** Campaign (worlds, gates and life so far):
 ```angular2html
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
 ```
@@ -41,7 +41,8 @@ then type a command and press Enter, examples of commands below:
 | `imagine a standard loadout` | A morph and gear within a budget (`shoestring` / `standard` / `lavish`) |
 | `imagine a trio matchup` | A threat adjusted for a team of 3 (`duo` through `sextet`) |
 | `imagine a gate link` | Gatecrashing: a gate connection and the world on the far side |
-| `imagine 3 worlds` | Gatecrashing: exoplanets with star, gravity, air, water, temperature and habitability |
+| `imagine 3 worlds` | Gatecrashing: exoplanets with star, gravity, air, water, temperature, habitability and life |
+| `imagine a marine web` | Gatecrashing: a food web of alien creatures (also `land`, `sky`, `sub-ice`, `twilight` web) |
 | `test` | Runs every generator's tests |
  
 Ensure that you are only imagining at most 2 ops or 3 threats at a time; as larger batches can fail with the 
@@ -84,6 +85,7 @@ gatecrashing/
   campaign.gen     the Gatecrashing generators without shared/
   worlds/          B2  Exoplanets: star, gravity, atmosphere, water, temperature, tidal lock, habitability
   gates/           B1  Gate links: source gate, opening, quirks, stability, library entry, destination world  (loads worlds)
+  life/            B3  Life type for each world; food webs of producer, grazer, predator, apex (xenofauna)
 ```
 
 To try a single generator, load `shared` first and then that generator, e.g.

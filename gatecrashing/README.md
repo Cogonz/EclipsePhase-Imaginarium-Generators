@@ -5,7 +5,7 @@ are a gatecrashing team sent through the Pandora gates to explore unknown
 worlds. Teams are kitted out by a finance department, race a check-in
 deadline, and may not get home.
 
-**Status:** B2 (worlds) and B1 (gates) are done. B3–B8 are still to write.
+**Status:** B2 (worlds), B1 (gates) and B3 (life) are done. B4–B8 are still to write.
 
 ## Loading
 
@@ -25,6 +25,7 @@ shared generators are only ever loaded once.
 | `imagine a gate link` | A gate connection: where it's dialed from, opening size, quirks, stability, how far the library entry can be trusted, and the destination world |
 | `imagine 3 worlds` | Exoplanets with star, gravity, air, water, temperature, tidal lock, habitability and gate placement |
 | `imagine a gas giant`, `imagine a garden world` | A world of a given kind or with a given property |
+| `imagine a marine web` | A food web: producer, grazer, predator and apex predator, each creature with a full threat stat block. Also `land web`, `sky web`, `sub-ice web`, `twilight web`. One at a time. |
 | `test` | Runs every Gatecrashing and shared test |
 
 ## Contents
@@ -33,12 +34,12 @@ shared generators are only ever loaded once.
 | --- | --- | --- | --- |
 | `worlds/` | B2 | **Worlds.** Kind (rocky world, super-earth, ocean world, ice world, desert world, gas giant, ice giant). The star's class (F, G, K or M) and subclass, and the planet count. Gravity, as a band and a percentage of Earth's. Atmosphere, surface water, temperature, whether it's tidally locked, and how usable it is (hostile, marginal, habitable or garden). The rules keep these consistent: an ocean world isn't airless, an ice world isn't temperate, a garden world is breathable and temperate. | — |
 | `gates/` | B1 | **Gate links.** The source gate (Pandora, Martian, Vulcanoid, Fissure, Discord or an extrasolar nexus). Opening size, and whether vehicles fit. Connection quirks (busy signal, timed, remote lockout). Whether the address is stable or drifting. Whether the library entry is correct, mislabeled or only partly decoded. A destination world, whose gate placement (surface, orbit, cloud tops, undersea, underground, floating biomass) fits that world. | `worlds` |
+| `life/` | B3 | **Xenoecology.** Gives each world a life type that fits its environment: lifeless, microbial, or sea-, land-, sky-, ice- or twilight-teeming. Sea life needs liquid water, sky life needs thick air, under-ice life needs a frozen surface, and twilight life needs a tidally locked world. Then **food webs** for each life type: a producer (plankton bloom, kelp forest, vent bed, planimal herd, gasbag grove, ...) and a chain of grazer → predator → apex. The creatures are shared threats of kind xenofauna with a body plan (swimmer, walker, burrower, flyer, floater), so they get level, numbers, armor, Stress Value and stats. | adds to worlds and shared threats |
 
 ## Planned
 
 | ID | Generator | Uses |
 | --- | --- | --- |
-| B3 | Xenoecology and xenofauna | worlds, shared threats (S1), encounters (S4) |
 | B4 | Alien ruins and artifacts | worlds |
 | B8 | Colonies and outposts | worlds, gates, shared sites (S2) |
 | B5 | First-in missions and contracts | shared loadouts (S3) |
@@ -61,6 +62,13 @@ shared generators are only ever loaded once.
 - **Names avoid collisions** with Firewall and shared words: `warm`, not `hot`
   (`hot opening` is a Firewall arc); `medium-width`, not `standard`
   (`standard loadout` is shared).
+- **Matching a food web to a world is done by hand.** A part can't depend on
+  its owner's adjectives, so a world can't grow its own web. The world says
+  `sea-teeming`; you imagine a `marine web`. The table is in `life/main.gen`.
+- **Food webs have no dead ends by construction.** Each web is a fixed chain
+  (producer → grazer → predator → apex), so every creature eats the level
+  below it. Sub-ice webs have no apex predator, because there's too little
+  energy without sunlight.
 - Weights like `garden (0.05)` set how likely each option is, but other rules
   can push results away from them, so small batches won't match the
   percentages exactly.

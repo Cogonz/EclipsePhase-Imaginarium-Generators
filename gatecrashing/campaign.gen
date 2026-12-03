@@ -7,7 +7,12 @@
 # depends on it.
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/gates
 
+# --- Core content (B3) ------------------------------------------------------
+# life adds to worlds and to the shared threats without loading either, so it
+# must come after gates (which loads worlds).
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/life
+
 # --- Still to write ---------------------------------------------------------
-# B3 xenofauna, B4 ruins, B8 colonies    (core content)
+# B4 ruins, B8 colonies                  (core content)
 # B5 missions, B6 site maps              (structure)
 # B7 hazards and gate events             (events)

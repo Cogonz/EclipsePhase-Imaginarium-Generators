@@ -1,0 +1,151 @@
+# Eclipse Phase 2e Gatecrashing xenoecology and xenofauna generator (B3)
+# Two layers:
+#   1. Each WORLD gets a life type that fits its environment (no sea life on
+#      a dry world, no sky life without thick air).
+#   2. A FOOD WEB for that life type: a producer at the base, then a grazer,
+#      a predator and (usually) an apex predator. The creatures are shared
+#      threats (S1) of kind xenofauna, so they come with level, group size,
+#      armor, Stress Value and stats.
+#
+# Parts can't depend on the owner's adjectives (LIMITATIONS #2), so a world
+# can't grow its own food web. Read the world's life type and imagine the
+# matching web:
+#   sea-teeming      -> imagine a marine web
+#   land-teeming     -> imagine a land web
+#   sky-teeming      -> imagine a sky web
+#   ice-teeming      -> imagine a sub-ice web
+#   twilight-teeming -> imagine a twilight web
+#   microbial        -> no animals; microbes only (an infection risk, B7)
+#   lifeless         -> nothing lives here
+# A web has up to three creatures, which is the batch limit for threats:
+# imagine ONE web at a time.
+#
+# Needs worlds (B2) and the shared threats (S1). It doesn't load them itself
+# (loading a file twice crashes Imaginarium): load it through gatecrashing/.
+
+# --- Life on the world ------------------------------------------------------
+A world is lifeless (0.2), microbial (0.2), sea-teeming (0.2), land-teeming (0.2), sky-teeming (0.08), ice-teeming (0.07), or twilight-teeming (0.05).
+# Sea life needs liquid surface water.
+Dry worlds are not sea-teeming.
+Arid worlds are not sea-teeming.
+Frozen worlds are not sea-teeming.
+# Land life needs land, air and a survivable temperature.
+Drowned worlds are not land-teeming.
+Airless worlds are not land-teeming.
+Frozen worlds are not land-teeming.
+Scorching worlds are not land-teeming.
+Gas giants are not land-teeming.
+Ice giants are not land-teeming.
+# Sky life needs a thick atmosphere to float in.
+Airless worlds are not sky-teeming.
+Thin-aired worlds are not sky-teeming.
+# Under-ice oceans (like Europa's) need a frozen surface.
+Cold worlds are not ice-teeming.
+Temperate worlds are not ice-teeming.
+Warm worlds are not ice-teeming.
+Scorching worlds are not ice-teeming.
+Gas giants are not ice-teeming.
+Ice giants are not ice-teeming.
+# Twilight life lives in the band between the hot and cold poles of a
+# tidally locked world, like Sunrise's walking "planimals".
+Twilight-teeming worlds are tidally-locked.
+Gas giants are not twilight-teeming.
+Ice giants are not twilight-teeming.
+Airless worlds are not twilight-teeming.
+# Giants have no surface or sea.
+Gas giants are not sea-teeming.
+Ice giants are not sea-teeming.
+# A garden world is rich in life by definition.
+Garden worlds are not lifeless.
+Garden worlds are not microbial.
+
+# --- Producers: the base of the web ----------------------------------------
+A producer is a kind of thing.
+plankton bloom, kelp forest, biomass raft, vent bed, lichen crust, scrub forest, planimal herd, and gasbag grove are kinds of producer.
+A producer is aquatic, terrestrial, or aerial.
+Aquatic producers are not terrestrial.
+Aquatic producers are not aerial.
+Terrestrial producers are not aerial.
+A producer is photosynthetic or chemosynthetic.
+A producer can be mobile.
+Plankton blooms are aquatic.
+Kelp forests are aquatic.
+Biomass rafts are aquatic.
+Vent beds are aquatic.
+Lichen crusts are terrestrial.
+Scrub forests are terrestrial.
+Planimal herds are terrestrial.
+Gasbag groves are aerial.
+Vent beds are chemosynthetic.
+Plankton blooms are photosynthetic.
+Kelp forests are photosynthetic.
+Biomass rafts are photosynthetic.
+Lichen crusts are photosynthetic.
+Scrub forests are photosynthetic.
+Planimal herds are photosynthetic.
+Gasbag groves are photosynthetic.
+# Planimals walk; the rest stay put or drift.
+Planimal herds are mobile.
+Plankton blooms are not mobile.
+Kelp forests are not mobile.
+Biomass rafts are not mobile.
+Vent beds are not mobile.
+Lichen crusts are not mobile.
+Scrub forests are not mobile.
+Gasbag groves are not mobile.
+
+# --- Creatures: body plans for xenofauna ------------------------------------
+swimmer, walker, burrower, flyer, and floater are kinds of xenofauna.
+# Numbers: grazers come in herds, apex predators alone or in pairs.
+# (Yellow threats are already never solitary, in shared/x-threat.)
+Orange xenofauna are not swarming.
+Red xenofauna are not swarming.
+Red xenofauna are not pack-sized.
+
+# --- Food webs --------------------------------------------------------------
+# Every web is a fixed chain, producer -> grazer -> predator -> apex, so
+# every creature has something to eat and something eats every level below
+# the apex: no dead ends by construction.
+A food web is a kind of thing.
+marine web, land web, sky web, sub-ice web, and twilight web are kinds of food web.
+A marine web has an aquatic producer called its base.
+A marine web has a yellow swimmer called its grazer.
+A marine web has an orange swimmer called its predator.
+A marine web has a red swimmer called its apex.
+A land web has a terrestrial producer called its base.
+A land web has a yellow walker called its grazer.
+A land web has an orange burrower called its predator.
+A land web has a red walker called its apex.
+A sky web has an aerial producer called its base.
+A sky web has a yellow floater called its grazer.
+A sky web has an orange flyer called its predator.
+A sky web has a red flyer called its apex.
+# No sunlight under the ice: the base has to be chemosynthetic, and a small
+# energy budget supports no apex predator.
+A sub-ice web has a chemosynthetic aquatic producer called its base.
+A sub-ice web has a yellow swimmer called its grazer.
+A sub-ice web has an orange swimmer called its predator.
+A twilight web has a mobile terrestrial producer called its base.
+A twilight web has a yellow walker called its grazer.
+A twilight web has an orange flyer called its predator.
+A twilight web has a red walker called its apex.
+
+# Tests (run with the command: test)
+Every kind of food web should exist.
+Every kind of producer should exist.
+Every kind of xenofauna should exist.
+Sea-teeming dry worlds should not exist.
+Land-teeming gas giants should not exist.
+Land-teeming drowned worlds should not exist.
+Sky-teeming thin-aired worlds should not exist.
+Ice-teeming temperate worlds should not exist.
+Twilight-teeming G-star worlds should not exist.
+Lifeless garden worlds should not exist.
+Mobile vent beds should not exist.
+Chemosynthetic kelp forests should not exist.
+Aerial aquatic producers should not exist.
+Swarming red xenofauna should not exist.
+Ice-teeming airless worlds should exist.
+Sea-teeming ocean worlds should exist.
+Sky-teeming gas giants should exist.
+Twilight-teeming tidally-locked worlds should exist.
