@@ -33,7 +33,7 @@ Load order matters: `encounters` uses threats, so it comes after `x-threat`.
 | --- | --- | --- |
 | S1 threats | A3 op targets, A4 | B3 food-web creatures, B7 hazards (planned) |
 | S2 sites | A3 op venue | (B8 colonies use the same faction words, but are their own noun) |
-| S3 loadouts | A3 issued gear | B5 mission budget |
+| S3 loadouts | A3 issued gear | B5 issued gear per mission kind |
 | S4 encounters | any op encounter | B3 creatures, B7 (planned) |
 
 ## Design notes

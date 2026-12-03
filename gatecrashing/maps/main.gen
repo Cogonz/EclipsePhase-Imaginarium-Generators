@@ -1,0 +1,78 @@
+# Eclipse Phase 2e Gatecrashing exploration site map generator (B6)
+# A map is a chain of zones leading out from the gate: the gate clearing, a
+# near zone, (on longer maps) a far zone, and the zone where the objective is.
+# Only the 10 m around the gate is known to be survivable; everything past it
+# is a guess until the team gets there.
+# Try: imagine a mid-range map / imagine 3 wild zones
+#
+# Imaginarium has no graphs or reachability (LIMITATIONS #4, #7), so
+# connectivity comes from structure: each map is a fixed chain, so the
+# objective is always reachable from the gate and the way back is the same
+# chain. Travel times per leg are bands, not numbers:
+#   at-the-gate  the clearing itself
+#   minutes-out  under an hour from the previous zone
+#   hours-out    1 to 12 hours from the previous zone
+#   days-out     a day or more from the previous zone
+# Map range is chosen to fit the mission's length (missions, B5), so the team
+# can reach the objective and get back before the last check-in.
+
+A zone is a kind of thing.
+gate clearing and wild zone are kinds of zone.
+
+A zone is at-the-gate, minutes-out, hours-out, or days-out.
+At-the-gate zones are not minutes-out.
+At-the-gate zones are not hours-out.
+At-the-gate zones are not days-out.
+Minutes-out zones are not hours-out.
+Minutes-out zones are not days-out.
+Hours-out zones are not days-out.
+Gate clearings are at-the-gate.
+Wild zones are not at-the-gate.
+
+# How dangerous it is, as far as anyone knows.
+A zone is known-safe, uncertain, hazardous, or deadly.
+Known-safe zones are not uncertain.
+Known-safe zones are not hazardous.
+Known-safe zones are not deadly.
+Uncertain zones are not hazardous.
+Uncertain zones are not deadly.
+Hazardous zones are not deadly.
+Gate clearings are known-safe.
+Wild zones are not known-safe.
+
+# Terrain, which sets how hard the leg is to cross.
+A zone is open-ground, broken-ground, overgrown, flooded, or sheer.
+
+# Points of interest.
+A zone can be relic-bearing (0.15).
+A zone can be resource-rich (0.2).
+A zone can be shelter-offering (0.25).
+
+# --- Maps -------------------------------------------------------------------
+A map is a kind of thing.
+short-range map, mid-range map, and long-range map are kinds of map.
+# Short range: everything within minutes of the gate. Fits even an hour-long
+# mission.
+A short-range map has a gate clearing called its gate zone.
+A short-range map has a minutes-out wild zone called its near zone.
+A short-range map has a minutes-out wild zone called its objective zone.
+# Mid range: a day's round trip at most.
+A mid-range map has a gate clearing called its gate zone.
+A mid-range map has a minutes-out wild zone called its near zone.
+A mid-range map has an hours-out wild zone called its far zone.
+A mid-range map has an hours-out wild zone called its objective zone.
+# Long range: an expedition of days each way.
+A long-range map has a gate clearing called its gate zone.
+A long-range map has an hours-out wild zone called its near zone.
+A long-range map has a days-out wild zone called its far zone.
+A long-range map has a days-out wild zone called its objective zone.
+
+# Tests (run with the command: test)
+Every kind of map should exist.
+Every kind of zone should exist.
+Known-safe wild zones should not exist.
+Hazardous gate clearings should not exist.
+At-the-gate wild zones should not exist.
+Minutes-out hours-out zones should not exist.
+Deadly hazardous zones should not exist.
+Deadly flooded resource-rich wild zones should exist.

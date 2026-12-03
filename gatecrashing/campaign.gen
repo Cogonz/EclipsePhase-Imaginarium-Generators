@@ -20,6 +20,10 @@ using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/ruins
 # colonies adds to worlds and needs multi-gated from gates.
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/colonies
 
+# --- Structure (B6, B5) ----------------------------------------------------
+# missions uses maps (and shared loadouts), so maps comes first.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/maps
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/missions
+
 # --- Still to write ---------------------------------------------------------
-# B5 missions, B6 site maps              (structure)
 # B7 hazards and gate events             (events)

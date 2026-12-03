@@ -5,7 +5,7 @@ are a gatecrashing team sent through the Pandora gates to explore unknown
 worlds. Teams are kitted out by a finance department, race a check-in
 deadline, and may not get home.
 
-**Status:** B1 (gates), B2 (worlds), B3 (life), B4 (ruins) and B8 (colonies) are done. B5–B7 are still to write.
+**Status:** B1–B6 and B8 are done. B7 (hazards and gate events) is still to write.
 
 ## Loading
 
@@ -22,6 +22,8 @@ shared generators are only ever loaded once.
 
 | Command | What you get |
 | --- | --- |
+| `imagine a first-in mission` | A contract: sponsor, length, check-in schedule, issued loadout, and a route map of zones from the gate to the objective. Also `mapping run`, `relic recovery`, `resource claim`, `habitability survey`. |
+| `imagine a mid-range map` | A route map on its own (also `short-range`, `long-range`) |
 | `imagine a gate link` | A gate connection: where it's dialed from, opening size, quirks, stability, how far the library entry can be trusted, and the destination world |
 | `imagine 3 worlds` | Exoplanets with star, gravity, air, water, temperature, tidal lock, habitability and gate placement |
 | `imagine a gas giant`, `imagine a garden world` | A world of a given kind or with a given property |
@@ -40,13 +42,13 @@ shared generators are only ever loaded once.
 | `life/` | B3 | **Xenoecology.** Gives each world a life type that fits its environment: lifeless, microbial, or sea-, land-, sky-, ice- or twilight-teeming. Sea life needs liquid water, sky life needs thick air, under-ice life needs a frozen surface, and twilight life needs a tidally locked world. Then **food webs** for each life type: a producer (plankton bloom, kelp forest, vent bed, planimal herd, gasbag grove, ...) and a chain of grazer → predator → apex. The creatures are shared threats of kind xenofauna with a body plan (swimmer, walker, burrower, flyer, floater), so they get level, numbers, armor, Stress Value and stats. | adds to worlds and shared threats |
 | `ruins/` | B4 | **Alien ruins and artifacts.** A ruin is a lone ruin, a shallow, layered or deep dig, or a false ruin (a natural formation that only looks built). Each dig stacks its strata older under newer: recent, old, ancient, primordial. Each stratum has a builder (Iktomi or a mystery), a setting (buried, cave-cut, surface-built, submerged) and a condition, and holds an **artifact**. An artifact has what it *seems* to be and what it *truly* is: honest artifacts match, deceptive ones don't. It also has a danger (harmless, risky, lethal) and the book's appraisal (detritus, research-grade, weapon-grade). High-value finds are rare. Also flags worlds as `relic-bearing`. | adds to worlds |
 | `colonies/` | B8 | **Colonies and outposts.** Gives each world a settlement level that fits its gate count and habitability: unsettled, or camp-, station-, town- or hub-settled. Hubs need a multi-gated world; hostile worlds get no towns; garden worlds are never left unsettled. Then **colonies** of each level (survey camp, field station, frontier town, nexus hub) with a population band, a controlling faction (Gatekeeper, Argonauts, Guild, hypercorp, Consortium, anarchist), a gate access policy (strict, permissive like the Guild at Portal, or contested), a quarantine setup, whether it monitors hypercorp staff, and its attitude to the team's sponsor. | adds to worlds; needs `gates` |
+| `maps/` | B6 | **Exploration site maps.** A chain of zones from the gate out: the gate clearing (the only known-safe zone), a near zone, a far zone on longer maps, and the objective zone. Each zone has a travel time from the previous one (minutes, hours or days out), a hazard (uncertain, hazardous, deadly), terrain, and possible points of interest (relics, resources, shelter). Short-, mid- and long-range maps differ in how far out the zones are. | — |
+| `missions/` | B5 | **First-in missions and contracts.** The objective is the mission kind: first-in mission, mapping run, relic recovery, resource claim, habitability survey. Each has a sponsor (hypercorp, Gatekeeper, Argonauts, Guild, crowdfunded), a length (an hour to open-ended), a check-in schedule that fits the length, a route map whose range fits the length, and a shared loadout (first-in teams get the least). First-in missions are always sol-safe: they carry nothing that could reveal where Sol is. | needs `maps`, shared loadouts |
 
 ## Planned
 
 | ID | Generator | Uses |
 | --- | --- | --- |
-| B5 | First-in missions and contracts | shared loadouts (S3) |
-| B6 | Exploration site maps | worlds, missions |
 | B7 | Hazards and gate events | gates, shared threats and encounters |
 
 ## Design notes
@@ -77,6 +79,13 @@ shared generators are only ever loaded once.
   are their own noun rather than shared sites, because shared sites carry
   Solar-system rules (sunward/rimward) that don't apply beyond a gate. They
   use the same faction words.
+- **Missions are doable by construction.** Imaginarium can't add up travel
+  times or check reachability, so feasibility is built into the structure:
+  each map is a fixed chain from the gate to the objective (always reachable,
+  same way back), each mission kind gets a map range that fits its length (a
+  first-in mission's objective is minutes from the gate; a habitability
+  survey's is days out), and the check-in schedule fits the length (an
+  hour-long mission checks in hourly, a month-long one never does).
 - **Layer order comes from the dig kind.** Imaginarium has no time or
   ordering, so each dig kind fixes the ages of its strata (a deep dig is
   always old over ancient over primordial), and the part names (top, middle,

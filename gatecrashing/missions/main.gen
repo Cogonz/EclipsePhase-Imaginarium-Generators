@@ -1,0 +1,96 @@
+# Eclipse Phase 2e Gatecrashing first-in mission and contract generator (B5)
+# The job: who's paying, what they want, how long the team has, how often
+# it must check in through the gate, what finance approved for gear (a
+# shared loadout, S3) and the site map (B6).
+# Try: imagine a first-in mission / imagine a relic recovery
+#
+# Feasibility by construction: each mission kind gets a map whose range fits
+# its length, and the check-in schedule fits the length, so every contract
+# can be done and the team can be back before the last check-in. (Imaginarium
+# can't add up travel times, so the fit is by band, not by sum.)
+#
+# Needs maps (B6) and shared loadouts (S3). Doesn't load them: load through
+# gatecrashing/, after maps.
+
+A mission is a kind of thing.
+# The objective is the kind. ("relic recovery", not "artifact recovery", and
+# "habitability survey", not "colony survey": "artifact" and "colony" are
+# nouns already, and a new word can't start with one.)
+first-in mission (0.3), mapping run (0.25), relic recovery (0.15), resource claim (0.15), and habitability survey (0.15) are kinds of mission.
+
+# Who's paying.
+A mission is hypercorp-sponsored (0.3), Gatekeeper-sponsored (0.25), Argonaut-sponsored (0.2), Guild-sponsored (0.15), or crowdfunded (0.1).
+# The Argonauts are an open-science faction, so they don't fund claims (our
+# choice).
+Resource claims are not Argonaut-sponsored.
+
+# How long the team is on the far side.
+A mission is hour-long, day-long, week-long, month-long, or open-ended.
+Hour-long missions are not day-long.
+Hour-long missions are not week-long.
+Hour-long missions are not month-long.
+Hour-long missions are not open-ended.
+Day-long missions are not week-long.
+Day-long missions are not month-long.
+Day-long missions are not open-ended.
+Week-long missions are not month-long.
+Week-long missions are not open-ended.
+Month-long missions are not open-ended.
+First-in missions are not week-long.
+First-in missions are not month-long.
+First-in missions are not open-ended.
+Mapping runs are not hour-long.
+Mapping runs are not month-long.
+Mapping runs are not open-ended.
+Relic recoveries are not hour-long.
+Relic recoveries are not month-long.
+Relic recoveries are not open-ended.
+Resource claims are not hour-long.
+Resource claims are not day-long.
+Resource claims are not open-ended.
+Habitability surveys are not hour-long.
+Habitability surveys are not day-long.
+Habitability surveys are not week-long.
+
+# Check-ins through the gate. Miss one and the gate may not open for you.
+A mission is hourly, daily, or weekly.
+Hourly missions are not daily.
+Hourly missions are not weekly.
+Daily missions are not weekly.
+Hour-long missions are hourly.
+Day-long missions are not weekly.
+Week-long missions are not hourly.
+Month-long missions are not hourly.
+Open-ended missions are not hourly.
+
+# First-in procedure: the first team through carries nothing that could
+# reveal where Sol is, in case something on the other side gets hold of it.
+A mission can be sol-safe (0.5).
+First-in missions are sol-safe.
+
+# Map range fits the length (see the header). ("route map", not "site map":
+# "site" is a shared noun.)
+A first-in mission has a short-range map called its route map.
+A mapping run has a mid-range map called its route map.
+A relic recovery has a mid-range map called its route map.
+A resource claim has a mid-range map called its route map.
+A habitability survey has a long-range map called its route map.
+
+# What finance approved. First-in teams are disposable and get the least.
+A first-in mission has a shoestring loadout called its issue.
+A mapping run has a shoestring loadout called its issue.
+A relic recovery has a standard loadout called its issue.
+A resource claim has a standard loadout called its issue.
+A habitability survey has a lavish loadout called its issue.
+
+# Tests (run with the command: test)
+Every kind of mission should exist.
+Week-long first-in missions should not exist.
+Hour-long relic recoveries should not exist.
+Weekly hour-long missions should not exist.
+Hourly month-long missions should not exist.
+Argonaut-sponsored resource claims should not exist.
+Day-long weekly missions should not exist.
+Hourly daily missions should not exist.
+Daily day-long Gatekeeper-sponsored first-in missions should exist.
+Weekly open-ended crowdfunded habitability surveys should exist.

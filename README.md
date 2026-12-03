@@ -11,7 +11,7 @@ for the **Firewall** Campaign
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
 ```
 
-for the **Gatecrashing** Campaign (worlds, gates, life, ruins and colonies so far):
+for the **Gatecrashing** Campaign (everything but hazards and gate events so far):
 ```angular2html
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
 ```
@@ -44,6 +44,7 @@ then type a command and press Enter, examples of commands below:
 | `imagine 3 worlds` | Gatecrashing: exoplanets with star, gravity, air, water, temperature, habitability and life |
 | `imagine a marine web` | Gatecrashing: a food web of alien creatures (also `land`, `sky`, `sub-ice`, `twilight` web) |
 | `imagine a layered dig` | Gatecrashing: alien ruins with layered strata and artifacts |
+| `imagine a first-in mission` | Gatecrashing: a contract with sponsor, length, check-ins, gear and route map (also `mapping run`, `relic recovery`, `resource claim`, `habitability survey`) |
 | `imagine a frontier town` | Gatecrashing: a colony with faction, gate policy and quarantine (also `survey camp`, `field station`, `nexus hub`) |
 | `test` | Runs every generator's tests |
  
@@ -90,6 +91,8 @@ gatecrashing/
   life/            B3  Life type for each world; food webs of producer, grazer, predator, apex (xenofauna)
   ruins/           B4  Ruin sites with strata stacked older under newer; artifacts that seem one thing and are another
   colonies/        B8  Settlement level for each world; colonies with population, faction, gate policy, quarantine
+  maps/            B6  Route maps: a chain of zones from the gate to the objective, with travel time, hazard, terrain
+  missions/        B5  Contracts: sponsor, length, check-ins, issued loadout, route map that fits the length  (needs maps)
 ```
 
 To try a single generator, load `shared` first and then that generator, e.g.
