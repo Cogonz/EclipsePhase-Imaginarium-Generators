@@ -14,6 +14,9 @@
 #                              marine web, land- -> land web, sky- -> sky web,
 #                              ice- -> sub-ice web, twilight- -> twilight web.
 #                              Imagine one web at a time.
+#   imagine a layered dig      a ruin site: strata stacked older under newer,
+#                              each with an artifact (also lone ruin,
+#                              shallow dig, deep dig, false ruin)
 #   test                       runs every generator's tests
 # =============================================================================
 

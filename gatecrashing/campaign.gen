@@ -12,7 +12,11 @@ using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/gates
 # must come after gates (which loads worlds).
 using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/life
 
+# --- Core content (B4) ------------------------------------------------------
+# ruins adds a flag to worlds without loading them.
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing/ruins
+
 # --- Still to write ---------------------------------------------------------
-# B4 ruins, B8 colonies                  (core content)
+# B8 colonies                            (core content)
 # B5 missions, B6 site maps              (structure)
 # B7 hazards and gate events             (events)

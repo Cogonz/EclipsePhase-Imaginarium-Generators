@@ -5,7 +5,7 @@ are a gatecrashing team sent through the Pandora gates to explore unknown
 worlds. Teams are kitted out by a finance department, race a check-in
 deadline, and may not get home.
 
-**Status:** B2 (worlds), B1 (gates) and B3 (life) are done. B4–B8 are still to write.
+**Status:** B2 (worlds), B1 (gates), B3 (life) and B4 (ruins) are done. B5–B8 are still to write.
 
 ## Loading
 
@@ -26,6 +26,8 @@ shared generators are only ever loaded once.
 | `imagine 3 worlds` | Exoplanets with star, gravity, air, water, temperature, tidal lock, habitability and gate placement |
 | `imagine a gas giant`, `imagine a garden world` | A world of a given kind or with a given property |
 | `imagine a marine web` | A food web: producer, grazer, predator and apex predator, each creature with a full threat stat block. Also `land web`, `sky web`, `sub-ice web`, `twilight web`. One at a time. |
+| `imagine a layered dig` | A ruin site: strata stacked older under newer, each holding an artifact. Also `lone ruin`, `shallow dig`, `deep dig`, `false ruin`. |
+| `imagine 3 artifacts` | Artifacts on their own: what each seems to be, what it really is, danger and value |
 | `test` | Runs every Gatecrashing and shared test |
 
 ## Contents
@@ -35,12 +37,12 @@ shared generators are only ever loaded once.
 | `worlds/` | B2 | **Worlds.** Kind (rocky world, super-earth, ocean world, ice world, desert world, gas giant, ice giant). The star's class (F, G, K or M) and subclass, and the planet count. Gravity, as a band and a percentage of Earth's. Atmosphere, surface water, temperature, whether it's tidally locked, and how usable it is (hostile, marginal, habitable or garden). The rules keep these consistent: an ocean world isn't airless, an ice world isn't temperate, a garden world is breathable and temperate. | — |
 | `gates/` | B1 | **Gate links.** The source gate (Pandora, Martian, Vulcanoid, Fissure, Discord or an extrasolar nexus). Opening size, and whether vehicles fit. Connection quirks (busy signal, timed, remote lockout). Whether the address is stable or drifting. Whether the library entry is correct, mislabeled or only partly decoded. A destination world, whose gate placement (surface, orbit, cloud tops, undersea, underground, floating biomass) fits that world. | `worlds` |
 | `life/` | B3 | **Xenoecology.** Gives each world a life type that fits its environment: lifeless, microbial, or sea-, land-, sky-, ice- or twilight-teeming. Sea life needs liquid water, sky life needs thick air, under-ice life needs a frozen surface, and twilight life needs a tidally locked world. Then **food webs** for each life type: a producer (plankton bloom, kelp forest, vent bed, planimal herd, gasbag grove, ...) and a chain of grazer → predator → apex. The creatures are shared threats of kind xenofauna with a body plan (swimmer, walker, burrower, flyer, floater), so they get level, numbers, armor, Stress Value and stats. | adds to worlds and shared threats |
+| `ruins/` | B4 | **Alien ruins and artifacts.** A ruin is a lone ruin, a shallow, layered or deep dig, or a false ruin (a natural formation that only looks built). Each dig stacks its strata older under newer: recent, old, ancient, primordial. Each stratum has a builder (Iktomi or a mystery), a setting (buried, cave-cut, surface-built, submerged) and a condition, and holds an **artifact**. An artifact has what it *seems* to be and what it *truly* is: honest artifacts match, deceptive ones don't. It also has a danger (harmless, risky, lethal) and the book's appraisal (detritus, research-grade, weapon-grade). High-value finds are rare. Also flags worlds as `relic-bearing`. | adds to worlds |
 
 ## Planned
 
 | ID | Generator | Uses |
 | --- | --- | --- |
-| B4 | Alien ruins and artifacts | worlds |
 | B8 | Colonies and outposts | worlds, gates, shared sites (S2) |
 | B5 | First-in missions and contracts | shared loadouts (S3) |
 | B6 | Exploration site maps | worlds, missions |
@@ -69,6 +71,14 @@ shared generators are only ever loaded once.
   (producer → grazer → predator → apex), so every creature eats the level
   below it. Sub-ice webs have no apex predator, because there's too little
   energy without sunlight.
+- **Layer order comes from the dig kind.** Imaginarium has no time or
+  ordering, so each dig kind fixes the ages of its strata (a deep dig is
+  always old over ancient over primordial), and the part names (top, middle,
+  bottom) carry the order.
+- **Seems vs truly.** An artifact's apparent and true functions are separate
+  properties. `honest-looking` forces them to match and `deceptive` forces
+  them to differ, so the GM always knows the truth while the players only see
+  the `seems-` part.
 - Weights like `garden (0.05)` set how likely each option is, but other rules
   can push results away from them, so small batches won't match the
   percentages exactly.
