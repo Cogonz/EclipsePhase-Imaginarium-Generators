@@ -1,0 +1,18 @@
+# Eclipse Phase 2e: every campaign in this repository.
+# Load with:
+#   using github/Cogonz/EclipsePhase-Imaginarium-Generators/main.gen
+# (The ".gen" is required here: Imaginarium won't accept a bare repo path.)
+#
+# To use one campaign only, load its folder instead, e.g.
+#   using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
+#
+# Shared generators (S1-S4, e.g. x-threat) must be loaded exactly once:
+# loading the same file twice crashes Imaginarium. When Gatecrashing reuses
+# them, they'll move to shared/ and be loaded only here, not by either
+# campaign's main.gen.
+
+# --- Firewall (A1-A8) ---
+using github/Cogonz/EclipsePhase-Imaginarium-Generators/firewall
+
+# --- Gatecrashing (B1-B8), not written yet ---
+# using github/Cogonz/EclipsePhase-Imaginarium-Generators/gatecrashing
