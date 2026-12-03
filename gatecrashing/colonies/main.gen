@@ -1,0 +1,95 @@
+# Eclipse Phase 2e Gatecrashing colony and outpost generator (B8)
+# Settlements at or near a gate. Missions start and end at places like these,
+# and their gate policy decides who can go where. Firewall ops can land here
+# too when the campaigns cross over.
+#
+# Two layers, like life (B3):
+#   1. Each WORLD gets a settlement level that fits its gate count (B1) and
+#      habitability (B2): a city needs several gates and a livable world.
+#   2. A COLONY of the matching kind, with population, faction, gate policy,
+#      quarantine and attitude to the team's sponsor.
+# Parts can't depend on the owner's adjectives, so match them by hand:
+#   unsettled       -> nobody here (yet)
+#   camp-settled    -> imagine a survey camp
+#   station-settled -> imagine a field station
+#   town-settled    -> imagine a frontier town
+#   hub-settled     -> imagine a nexus hub   (like Portal, six gates within 1 km)
+#
+# Needs worlds (B2) and gates (B1, for multi-gated). Doesn't load them: load
+# through gatecrashing/, after gates.
+
+# --- Settlement level on the world ------------------------------------------
+A world is unsettled (0.45), camp-settled (0.25), station-settled (0.15), town-settled (0.1), or hub-settled (0.05).
+# Only a world with several gates draws enough traffic for a hub.
+Hub-settled worlds are multi-gated.
+# Nobody builds towns where you can't live outside a sealed module.
+Hostile worlds are not town-settled.
+Hostile worlds are not hub-settled.
+Marginal worlds are not hub-settled.
+# A garden world is too valuable to leave alone.
+Garden worlds are not unsettled.
+
+# --- Colonies ---------------------------------------------------------------
+A colony is a kind of thing.
+The plural of colony is colonies.
+survey camp (0.4), field station (0.3), frontier town (0.2), and nexus hub (0.1) are kinds of colony.
+
+# Population bands (must not overlap, LIMITATIONS #12).
+A colony has a population between 5 and 100000.
+Survey camps have a population between 5 and 50.
+Field stations have a population between 51 and 1000.
+Frontier towns have a population between 1001 and 20000.
+Nexus hubs have a population between 20001 and 100000.
+
+# Who runs it. Same faction words as shared/sites; "anarchist" covers
+# autonomist colonies.
+A colony is Gatekeeper-controlled, Argonaut-controlled, Guild-controlled, hypercorp-controlled, Consortium-controlled, or anarchist-controlled.
+# Survey camps are someone's expedition, not a government's.
+Survey camps are not Consortium-controlled.
+
+# Gate access policy.
+#   strict-access     = papers, permits and a fee to go through
+#   permissive-access = anyone can use it (the Guild at Portal)
+#   contested-access  = more than one group claims the gate
+A colony is strict-access, permissive-access, or contested-access.
+Gatekeeper-controlled colonies are strict-access.
+Consortium-controlled colonies are strict-access.
+Guild-controlled colonies are permissive-access.
+Anarchist-controlled colonies are not strict-access.
+Hypercorp-controlled colonies are not permissive-access.
+# The Guild keeps its gates open to all, so nobody contests them (our choice).
+Guild-controlled colonies are not contested-access.
+
+# Quarantine for people and gear coming back through the gate.
+#   quarantine-free   = nothing beyond a scan
+#   decon-checked     = decontamination checkpoint
+#   isolation-sealed  = returnees are held in isolation first
+A colony is quarantine-free, decon-checked, or isolation-sealed.
+Strict-access colonies are not quarantine-free.
+Nexus hubs are not quarantine-free.
+Survey camps are not isolation-sealed.
+
+# Faction fit: autonomist colonies keep an eye on hypercorp staff.
+A colony can be corp-monitoring (0.3).
+Anarchist-controlled colonies are corp-monitoring.
+Hypercorp-controlled colonies are not corp-monitoring.
+Gatekeeper-controlled colonies are not corp-monitoring.
+
+# How it treats the team's sponsor (B5).
+A colony is sponsor-friendly (0.3), sponsor-neutral (0.35), sponsor-wary (0.25), or sponsor-rival (0.1).
+
+# Tests (run with the command: test)
+Every kind of colony should exist.
+Hub-settled hostile worlds should not exist.
+Town-settled gas giants should not exist.
+Unsettled garden worlds should not exist.
+Permissive-access Gatekeeper-controlled colonies should not exist.
+Strict-access anarchist-controlled colonies should not exist.
+Contested-access Guild-controlled colonies should not exist.
+Quarantine-free strict-access colonies should not exist.
+Quarantine-free nexus hubs should not exist.
+Corp-monitoring hypercorp-controlled colonies should not exist.
+Consortium-controlled survey camps should not exist.
+Hub-settled multi-gated worlds should exist.
+Contested-access hypercorp-controlled frontier towns should exist.
+Corp-monitoring anarchist-controlled nexus hubs should exist.

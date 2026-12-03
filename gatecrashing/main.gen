@@ -17,6 +17,11 @@
 #   imagine a layered dig      a ruin site: strata stacked older under newer,
 #                              each with an artifact (also lone ruin,
 #                              shallow dig, deep dig, false ruin)
+#   imagine a frontier town    a colony: population, faction, gate policy,
+#                              quarantine, attitude to your sponsor. Match the
+#                              world's settlement level: camp- -> survey camp,
+#                              station- -> field station, town- -> frontier
+#                              town, hub- -> nexus hub
 #   test                       runs every generator's tests
 # =============================================================================
 
